@@ -31,12 +31,19 @@ layouts = sorted({r["layout"] for r in rows})
 assert len(layouts) == 32
 
 def summary(sub):
+    lengths = [r["shortest_moves"] for r in sub if r["shortest_moves"] is not None]
+    solvers = {}
+    for g in graders:
+        completed = [r[g] for r in sub if r[g + "_status"] == "solved"]
+        solvers[g] = {"mean": mean(completed) if completed else None,
+                      "median": median(completed) if completed else None,
+                      "completed": len(completed), "completion_fraction": len(completed) / len(sub),
+                      "effort_scope": "completed solves only",
+                      "status": dict(Counter(r[g + "_status"] for r in sub))}
     return {"n": len(sub), "unique": len({r["puzzle_key"] for r in sub}),
             "trivial": sum(r["shortest_moves"] == 0 for r in sub),
-            "shortest_mean_solved": mean(r["shortest_moves"] for r in sub if r["shortest_moves"] is not None),
-            "solvers": {g: {"mean": mean(r[g] for r in sub), "median": median(r[g] for r in sub),
-                             "status": dict(Counter(r[g + "_status"] for r in sub))}
-                        for g in graders}}
+            "shortest_mean_solved": mean(lengths) if lengths else None,
+            "solvers": solvers}
 
 report = {c: summary([r for r in rows if r["condition"] == c]) for c in conditions}
 report["seeds"] = {s: {c: summary([r for r in rows if r["condition"] == c and r["seed"] == s])
@@ -46,6 +53,13 @@ for treatment, control in [("mirror_100", "single_100"), ("mirror_50", "single_1
                             ("single_100", "random"), ("mirror_100", "random")]:
     entry = {}
     for g in ("alternate_astar", "bfs"):
+        # a capped count is not the effort needed to finish that puzzle
+        incomplete = sum(r[g + "_status"] != "solved" for r in rows
+                         if r["condition"] in (treatment, control))
+        if incomplete:
+            entry[g] = {"mean_diff": None, "incomplete_searches": incomplete,
+                        "reason": "comparison withheld because some searches did not finish"}
+            continue
         by_group = defaultdict(list)
         for r in rows:
             by_group[r["seed"], r["layout"], r["condition"]].append(r[g])
