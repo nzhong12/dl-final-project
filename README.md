@@ -1,4 +1,4 @@
-** Reward overfitting in Sokoban **
+***Reward overfitting in Sokoban***
 
 We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are truly HARDER to solve across different solvers, or mostly learns to simply overfit to and slow down the solver used for training!
 
@@ -8,11 +8,11 @@ We use PPO to train a small CNN with a policy head and a value head. The CNN see
 
 We train two separate copies of the same CNN with PPO. A gets the number of positions A* expands on the original puzzle as its reward. B gets (original count + mirror count) / 2, using the same A* settings for both. So if the original takes 100 expansions and the mirror takes 40, A gets 100 and B gets 70. If a required solve hits the search limit, that puzzle gets zero reward.
 
-The mirror flips the whole board left to right. It keeps equivalent solutions and the same shortest solution length, but A* can do more searching in one orientation because of its search order. Averaging makes the reward the same for either orientation. What we do not know is whether training on that reward makes puzzles harder for other solvers too.
+***The mirror flips the whole board left to right, including the walls, goals, boxes, and player.*** It keeps equivalent solutions and the same shortest solution length, but A* can do more searching in one orientation because of its search order. Averaging makes the reward the same for either orientation. What we do not know is whether training on that reward makes puzzles harder for other solvers too.
 
-Symmetry and data augmentation are existing ideas in RL. Our specific application is to average a solver's scores across equivalent puzzle orientations and test whether that improves transfer. We are changing the reward, rather than adding mirrored observations to the CNN's training data.
+*Symmetry and data augmentation are existing ideas in RL. Our specific application is to average a solver's scores across equivalent puzzle orientations and test whether that improves transfer. We are changing the reward, rather than adding mirrored observations to the CNN's training data.*
 
-We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also need to account for the extra compute.
+We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also account for the extra compute.
 
 The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. The early experiment below does not show a consistent benefit from averaging.
 
@@ -54,6 +54,8 @@ For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and v
 We trained each reward setting for 100 updates on the same 32 layouts, then evaluated each seed on 32 unseen layouts. Across three seeds and 16 samples per test layout, single-reward puzzles averaged 36.1 alternate A* expansions and 137.4 BFS expansions. Mirror-reward puzzles averaged 29.3 and 104.9, respectively. Mirror scored higher for one of the three seeds. All puzzles were solved within the search limit.
 
 ![Two pairs of generated puzzles and the effort BFS needed to solve them](figures/heldout-examples.png)
+
+The two columns show puzzles made by different trained models, not a puzzle beside its mirror. "Mirror reward" means that model was trained using the average score of each puzzle and its flipped version.
 
 Each row starts from the same solved board for both generators. In the top row the mirror model leaves a box on its goal and the player one push from finishing. In the bottom row the single model does that. We picked the middle BFS gap in each direction among pairs where both puzzles needed at least one move.
 
