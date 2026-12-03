@@ -1,0 +1,71 @@
+"""summarize the held-out scores once all three seeds have finished."""
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import mean, median
+
+import numpy as np
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("root", type=Path)
+root = parser.parse_args().root
+conditions = ("random", "single_100", "mirror_100", "mirror_50")
+graders = ("train_astar", "mirror_astar", "alternate_astar", "bfs")
+rows = []
+keys = defaultdict(set)
+for seed in range(3):
+    with (root / f"heldout-{seed}.csv").open() as f:
+        for r in csv.DictReader(f):
+            for g in graders:
+                r[g] = int(r[g])
+            r["seed"] = int(r["seed"])
+            r["shortest_moves"] = int(r["shortest_moves"]) if r["shortest_moves"] else None
+            key = (r["seed"], r["layout"], int(r["rep"]))
+            assert key not in keys[r["condition"]]
+            keys[r["condition"]].add(key)
+            rows.append(r)
+assert all(len(keys[c]) == 1536 and keys[c] == keys["random"] for c in conditions)
+layouts = sorted({r["layout"] for r in rows})
+assert len(layouts) == 32
+
+def summary(sub):
+    return {"n": len(sub), "unique": len({r["puzzle_key"] for r in sub}),
+            "trivial": sum(r["shortest_moves"] == 0 for r in sub),
+            "shortest_mean_solved": mean(r["shortest_moves"] for r in sub if r["shortest_moves"] is not None),
+            "solvers": {g: {"mean": mean(r[g] for r in sub), "median": median(r[g] for r in sub),
+                             "status": dict(Counter(r[g + "_status"] for r in sub))}
+                        for g in graders}}
+
+report = {c: summary([r for r in rows if r["condition"] == c]) for c in conditions}
+report["seeds"] = {s: {c: summary([r for r in rows if r["condition"] == c and r["seed"] == s])
+                        for c in conditions} for s in range(3)}
+report["contrasts"] = {}
+for treatment, control in [("mirror_100", "single_100"), ("mirror_50", "single_100"),
+                            ("single_100", "random"), ("mirror_100", "random")]:
+    entry = {}
+    for g in ("alternate_astar", "bfs"):
+        by_group = defaultdict(list)
+        for r in rows:
+            by_group[r["seed"], r["layout"], r["condition"]].append(r[g])
+        diff = np.array([[mean(by_group[s, l, treatment]) - mean(by_group[s, l, control])
+                          for l in layouts] for s in range(3)])
+        by_layout = diff.mean(axis=0)
+        rng = np.random.default_rng(2470)
+        draws = rng.choice(by_layout, size=(10000, len(layouts)), replace=True).mean(axis=1)
+        entry[g] = {"mean_diff": float(diff.mean()), "seed_diffs": diff.mean(axis=1).tolist(),
+                    "layout_wins": int(sum(by_layout > 0)), "layout_ties": int(sum(by_layout == 0)),
+                    "layout_losses": int(sum(by_layout < 0)),
+                    "paired_layout_bootstrap_interval_fixed_seeds": np.quantile(draws, [0.025, 0.975]).tolist()}
+    report["contrasts"][treatment + "_vs_" + control] = entry
+
+report["training"] = {}
+for s in range(3):
+    for c in ("single", "mirror"):
+        log = [json.loads(line) for line in (root/f"{c}-{s}"/"metrics.jsonl").read_text().splitlines()]
+        assert [r["update"] for r in log] == list(range(1, 101))
+        report["training"][f"{c}-{s}"] = {"calls": sum(r["solver_calls"] for r in log),
+                                          "first_10_mean_reward": mean(r["mean_reward"] for r in log[:10]),
+                                          "last_10_mean_reward": mean(r["mean_reward"] for r in log[-10:])}
+(root / "summary.json").write_text(json.dumps(report, indent=2) + "\n")

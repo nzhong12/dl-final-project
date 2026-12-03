@@ -21,7 +21,7 @@ class TrainingTests(unittest.TestCase):
     def test_rewards_and_masks_follow_the_sampled_episode(self):
         model = Generator(7)
         starts = [make_solved_board(seed) for seed in range(8)]
-        # A solved board with no moves should be graded but produce no transitions.
+        # this board gets graded even though there are no moves to train on
         stuck = parse_board("#######\n#@# * #\n#######\n#######\n#######\n#######\n#######")
         starts.insert(1, stuck)
         for setting in ("single", "mirror"):

@@ -1,4 +1,4 @@
-"""Train a reverse-move Sokoban generator with terminal solver rewards."""
+"""train a sokoban generator with a reward at the end of each rollout."""
 import argparse
 import json
 import random
@@ -43,7 +43,7 @@ class Batch:
 
 @torch.no_grad()
 def collect(model, starts, steps, setting, max_expansions):
-    """Keep the episode index on each transition so early stops get the right return."""
+    """keep episode ids so early stops still get the right reward."""
     device = next(model.parameters()).device
     boards = list(starts)
     history = []
@@ -70,7 +70,7 @@ def collect(model, starts, steps, setting, max_expansions):
     if not history:
         return None, grades
     states, masks, actions, log_probs, values, episode_ids = zip(*history)
-    # With gamma=1 and a single terminal reward, every move gets its episode's score.
+    # with no discount, each move gets the final score for its puzzle
     returns = torch.tensor([grades[i].reward for ids in episode_ids for i in ids], device=device)
     batch = Batch(torch.cat(states), torch.cat(masks), torch.cat(actions),
                   torch.cat(log_probs), torch.cat(values), returns)

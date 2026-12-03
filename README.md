@@ -38,3 +38,25 @@ python train.py --setting mirror --updates 2 --out results/smoke-mirror
 Both commands use the same initial weights and training layout sequence for the same seed. The CNN samples legal reverse moves for up to 60 steps and receives the terminal reward from `reward.py`. PPO uses an undiscounted return and a learned value baseline. Each run writes its config, layout splits, per-update scores and solver costs, and model weights at update 1, every tenth update, and the final update. Use a fresh output directory for each run.
 
 For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and vary `--seed` for independent training replicates. The logged scores come from the training layouts. Compare checkpoints on held-out layouts before drawing conclusions about transfer. Equal numbers of puzzles give the mirror setting twice as many solver calls.
+
+### Held-out experiment
+
+We trained each reward setting for 100 updates on the same 32 layouts, then evaluated each seed on 32 unseen layouts. Across three seeds and 16 samples per test layout, single-reward puzzles averaged 36.1 alternate A* expansions and 137.4 BFS expansions. Mirror-reward puzzles averaged 29.3 and 104.9, respectively. Mirror scored higher for one of the three seeds. All puzzles were solved within the search limit.
+
+![Two pairs of generated puzzles and the effort BFS needed to solve them](figures/heldout-examples.png)
+
+Each row starts from the same solved board for both generators. In the top row the mirror model leaves a box on its goal and the player one push from finishing. In the bottom row the single model does that. We picked the middle BFS gap in each direction among pairs where both puzzles needed at least one move.
+
+To reproduce the comparison, install NumPy alongside PyTorch and run from the repo root. To generate the figure, install Pillow 10.1 or later.
+
+```sh
+for seed in 0 1 2; do
+  for setting in single mirror; do
+    python train.py --setting "$setting" --seed "$seed" --updates 100 --layouts 32 --out "results/paired/$setting-$seed"
+  done
+  python evaluate_transfer.py results/paired --seed "$seed"
+  python check_orientation.py results/paired --seed "$seed"
+done
+python summarize_transfer.py results/paired
+python plot_transfer.py results/paired figures/heldout-examples.png
+```
