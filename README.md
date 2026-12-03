@@ -1,22 +1,32 @@
 ** Reward overfitting in Sokoban **
 
-We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are truly HARDER to solve across different solvers, or mostly learns to simply overfit to and slow down the solver used for training! 
+We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are truly HARDER to solve across different solvers, or mostly learns to simply overfit to and slow down the solver used for training!
 
-We plan to use PPO to train a small CNN with a policy head and a value head. The CNN sees the walls, goals, boxes, and player position. The policy head chooses a move and the value head estimates the reward it expects to get. Generation starts with the puzzle solved, then uses legal walks and pulls to move backward. Keeping those moves gives us a solution for every puzzle.
+Our main question is whether averaging rewards across a puzzle and its mirror helps a generator make puzzles whose search difficulty carries over to other solvers. By difficulty, we mean positions explored while searching for a solution, not difficulty for a human player.
 
-We will train two separate copies of this same architecture. A gets rewarded for how many positions A* expands before solving its puzzle. B gets the average count for the puzzle and its mirror, meaning the whole board flipped left to right. Mirroring keeps the shortest solution length the same, but the solver's search order can make one version take more work. Averaging might reduce how much the model benefits from that difference.
+We use PPO to train a small CNN with a policy head and a value head. The CNN sees the walls, goals, boxes, and player position. The policy head chooses a move and the value head estimates the reward it expects to get. Generation starts with the puzzle solved, then uses legal walks and pulls to move backward. Keeping those moves gives us a solution for every puzzle.
+
+We train two separate copies of the same CNN with PPO. A gets the number of positions A* expands on the original puzzle as its reward. B gets (original count + mirror count) / 2, using the same A* settings for both. So if the original takes 100 expansions and the mirror takes 40, A gets 100 and B gets 70. If a required solve hits the search limit, that puzzle gets zero reward.
+
+The mirror flips the whole board left to right. It keeps equivalent solutions and the same shortest solution length, but A* can do more searching in one orientation because of its search order. Averaging makes the reward the same for either orientation. What we do not know is whether training on that reward makes puzzles harder for other solvers too.
+
+Symmetry and data augmentation are existing ideas in RL. Our specific application is to average a solver's scores across equivalent puzzle orientations and test whether that improves transfer. We are changing the reward, rather than adding mirrored observations to the CNN's training data.
 
 We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also need to account for the extra compute.
 
-The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. These are questions to test, not results we already have. 
+The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. The early experiment below does not show a consistent benefit from averaging.
 
 Data
 
-We generate our own boards, starting with 7x7 rooms and two boxes. We keep separate wall layouts for training, validation, and testing, with rotated and mirrored copies in the same split. PPO will learn from the moves it takes and the scores those puzzles get. It does not need a fixed dataset of ideal puzzles to copy.
+We generate our own boards, starting with 7x7 rooms and two boxes. We keep separate wall layouts for training, validation, and testing, with rotated and mirrored copies in the same split. PPO learns from the moves it takes and the scores those puzzles get. It does not need a fixed dataset of ideal puzzles to copy.
 
 DeepMind also provides Boxoban, a public dataset of 10x10 puzzles with four boxes. That could be useful for a later experiment, but our current code does not use it. We are starting smaller so we can afford repeated solver calls during training. Dataset: https://github.com/google-deepmind/boxoban-levels
 
 Related work
+
+Symmetry gives us another reason to try this. Lin et al., Invariant Transform Experience Replay (2020), use reflection symmetries to create extra valid training trajectories in robotics. Their results show that symmetry can help RL learn more efficiently. They augment trajectories, while we average the final puzzle's solver scores. Paper: https://arxiv.org/abs/1909.10707
+
+Raileanu et al., Automatic Data Augmentation for Generalization in Reinforcement Learning (NeurIPS 2021), introduce DrAC, which encourages the policy and value function to stay consistent under suitable input transformations. They evaluate it with PPO and show improved generalization. Our change is simpler and different: we average the reward rather than adding consistency losses. Symmetry and augmentation are established ideas in RL, but these papers do not show that mirror averaged Sokoban rewards improve transfer across solvers. That is what we want to test. Paper: https://proceedings.neurips.cc/paper_files/paper/2021/file/2b38c2df6a49b97f706ec9148ce48d86-Paper.pdf
 
 Coste et al., Reward Model Ensembles Help Mitigate Overoptimization (ICLR 2024), find that conservative scoring across several reward models reduces overoptimization in their PPO experiments. That gives us a reason to test more than one score, although our mirror average is a different method. Paper: https://arxiv.org/abs/2310.02743
 
