@@ -25,3 +25,16 @@ Eisenstein et al., Helping or Herding? (COLM 2024), show that reward ensembles c
 Liu et al., RRM (ICLR 2025), study reward models that confuse quality with details like response length and formatting. They use data augmentation to reduce those effects. Our related question is whether board orientation changes the reward without changing the shortest solution. These papers study learned language model rewards, so their results do not establish that our solver setup will behave the same way. Paper: https://arxiv.org/abs/2409.13156
 
 For Sokoban, Khalifa et al.'s PCGRL (2020) already uses PPO to learn level generation. More recently, Siper et al. (2026) use language models to evolve Python generators for Sokoban and other games. Our focus is the comparison between scoring rules and whether their difficulty carries over to other graders. Papers: https://arxiv.org/abs/2001.09212 and https://arxiv.org/abs/2608.17947
+
+### Running the PPO generator
+
+The generator uses PyTorch. In a Python 3.12 environment, run `python -m pip install torch` and then `python -m unittest -v`. For a small CPU run of each reward setting:
+
+```sh
+python train.py --setting single --updates 2 --out results/smoke-single
+python train.py --setting mirror --updates 2 --out results/smoke-mirror
+```
+
+Both commands use the same initial weights and training layout sequence for the same seed. The CNN samples legal reverse moves for up to 60 steps and receives the terminal reward from `reward.py`. PPO uses an undiscounted return and a learned value baseline. Each run writes its config, layout splits, per-update scores and solver costs, and model weights at update 1, every tenth update, and the final update. Use a fresh output directory for each run.
+
+For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and vary `--seed` for independent training replicates. The logged scores come from the training layouts. Compare checkpoints on held-out layouts before drawing conclusions about transfer. Equal numbers of puzzles give the mirror setting twice as many solver calls.
