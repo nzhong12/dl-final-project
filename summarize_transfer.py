@@ -10,13 +10,16 @@ import numpy as np
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("root", type=Path)
-root = parser.parse_args().root
+parser.add_argument("--split", choices=["valid", "test"], default="valid")
+args = parser.parse_args()
+root = args.root
+prefix = "validation" if args.split == "valid" else "heldout"
 conditions = ("random", "single_100", "mirror_100", "mirror_50")
-graders = ("train_astar", "mirror_astar", "alternate_astar", "bfs")
+graders = ("train_astar", "mirror_astar", "alternate_astar", "bfs", "fifo_astar")
 rows = []
 keys = defaultdict(set)
 for seed in range(3):
-    with (root / f"heldout-{seed}.csv").open() as f:
+    with (root / f"{prefix}-{seed}.csv").open() as f:
         for r in csv.DictReader(f):
             for g in graders:
                 r[g] = int(r[g])
@@ -46,13 +49,14 @@ def summary(sub):
             "solvers": solvers}
 
 report = {c: summary([r for r in rows if r["condition"] == c]) for c in conditions}
+report["split"] = args.split
 report["seeds"] = {s: {c: summary([r for r in rows if r["condition"] == c and r["seed"] == s])
                         for c in conditions} for s in range(3)}
 report["contrasts"] = {}
 for treatment, control in [("mirror_100", "single_100"), ("mirror_50", "single_100"),
                             ("single_100", "random"), ("mirror_100", "random")]:
     entry = {}
-    for g in ("alternate_astar", "bfs"):
+    for g in ("alternate_astar", "bfs", "fifo_astar"):
         # a capped count is not the effort needed to finish that puzzle
         incomplete = sum(r[g + "_status"] != "solved" for r in rows
                          if r["condition"] in (treatment, control))
@@ -82,4 +86,4 @@ for s in range(3):
         report["training"][f"{c}-{s}"] = {"calls": sum(r["solver_calls"] for r in log),
                                           "first_10_mean_reward": mean(r["mean_reward"] for r in log[:10]),
                                           "last_10_mean_reward": mean(r["mean_reward"] for r in log[-10:])}
-(root / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+(root / f"summary-{args.split}.json").write_text(json.dumps(report, indent=2) + "\n")

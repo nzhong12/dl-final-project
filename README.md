@@ -12,7 +12,11 @@ We train two separate copies of the same CNN with PPO. A gets the number of posi
 
 *Symmetry and data augmentation are existing ideas in RL. Our specific application is to average a solver's scores across equivalent puzzle orientations and test whether that improves transfer. We are changing the reward, rather than adding mirrored observations to the CNN's training data.*
 
-We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also account for the extra compute.
+![How A and B generate puzzles, how each puzzle is mirrored, and which scores PPO uses](figures/reward-flow.png)
+
+Read the diagram from top to bottom. A and B start from the same solved board and make their own puzzles. Each panel then shows that model's puzzle beside its actual mirror. A uses only the original A* count for its reward. B averages both counts. These are real examples sampled from saved models on a training layout to explain the reward rule, not evidence that either model is better.
+
+We will compare checkpoints on new layouts using a different A* search order, FIFO A*, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also account for the extra compute.
 
 The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. The early experiment below does not show a consistent benefit from averaging.
 
@@ -49,17 +53,17 @@ Both commands use the same initial weights and training layout sequence for the 
 
 For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and vary `--seed` for independent training replicates. The logged scores come from the training layouts. Compare checkpoints on held-out layouts before drawing conclusions about transfer. Equal numbers of puzzles give the mirror setting twice as many solver calls.
 
-### Held-out experiment
+### Earlier test experiment
 
 We trained each reward setting for 100 updates on the same 32 layouts, then evaluated each seed on 32 unseen layouts. Across three seeds and 16 samples per test layout, single-reward puzzles averaged 36.1 alternate A* expansions and 137.4 BFS expansions. Mirror-reward puzzles averaged 29.3 and 104.9, respectively. Mirror scored higher for one of the three seeds. All puzzles were solved within the search limit.
 
-![Two pairs of generated puzzles and the effort BFS needed to solve them](figures/heldout-examples.png)
+For new experiments, install NumPy alongside PyTorch and run from the repo root. To generate the diagram, install Pillow 10.1 or later. The commands below now use validation layouts. The numbers above came from the earlier test run, not these new validation outputs.
 
-The two columns show puzzles made by different trained models, not a puzzle beside its mirror. "Mirror reward" means that model was trained using the average score of each puzzle and its flipped version.
+FIFO A* is an extra EVAL. When search priorities tie, it checks the position added first instead of preferring the one closer to a goal. This changes the solver's search behavior without changing the training reward. It is still A*, not a new solver family.
 
-Each row starts from the same solved board for both generators. In the top row the mirror model leaves a box on its goal and the player one push from finishing. In the bottom row the single model does that. We picked the middle BFS gap in each direction among pairs where both puzzles needed at least one move.
+The orientation check now compares both A and B at updates 1 and 100, using the move budget and search limit saved with each model. Update 1 already includes one training update. It reports the original versus mirror difference, its absolute size, and its size relative to the average search count. We need the absolute gap because positive and negative differences can cancel out.
 
-To reproduce the comparison, install NumPy alongside PyTorch and run from the repo root. To generate the figure, install Pillow 10.1 or later.
+Evaluation defaults to validation layouts. Use --split test explicitly for a final test run; the earlier test split has already been inspected. Each CSV keeps searches that hit their limit marked separately. Summary medians use completed solves only, and comparisons with incomplete searches are withheld. The bootstrap intervals vary layouts while holding the three training seeds fixed.
 
 ```sh
 for seed in 0 1 2; do
@@ -70,5 +74,7 @@ for seed in 0 1 2; do
   python check_orientation.py results/paired --seed "$seed"
 done
 python summarize_transfer.py results/paired
-python plot_transfer.py results/paired figures/heldout-examples.png
+python plot_transfer.py results/paired figures/reward-flow.png
 ```
+
+The diagram also saves figures/reward-flow.json with the exact boards, scores and example selection rule. It uses the first distinct pair needing at least two solution moves with an orientation difference. It is an illustration of the method, not a representative sample of all results.

@@ -46,6 +46,7 @@ def score(board, cap):
         "mirror_astar": solve(mirror(board), order="LURD", max_expansions=cap),
         "alternate_astar": solve(board, order="RDLU", max_expansions=cap),
         "bfs": solve(board, method="bfs", order="URDL", max_expansions=cap),
+        "fifo_astar": solve(board, order="LURD", tie_break="fifo", max_expansions=cap),
     }
     lengths = {len(r.solution) for r in results.values() if r.status == "solved"}
     assert len(lengths) <= 1
@@ -59,7 +60,10 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--replicates", type=int, default=16)
+    parser.add_argument("--split", choices=["valid", "test"], default="valid")
     args = parser.parse_args()
+    if args.replicates < 1:
+        parser.error("replicates must be positive")
     torch.set_num_threads(1)
     models = {"random": None}
     reference = None
@@ -80,10 +84,13 @@ def main():
     walls = [{layout_key(parse_board(item["board"])) for item in pools[split]}
              for split in ("train", "valid", "test")]
     assert not (walls[0] & walls[1] or walls[0] & walls[2] or walls[1] & walls[2])
-    path = args.root / f"heldout-{args.seed}.csv"
+    prefix = "validation" if args.split == "valid" else "heldout"
+    path = args.root / f"{prefix}-{args.seed}.csv"
+    if path.exists():
+        parser.error(f"output already exists: {path}")
     writer = None
     with path.with_suffix(".tmp").open("x", newline="") as out:
-        for item in pools["test"]:
+        for item in pools[args.split]:
             start = parse_board(item["board"])
             noise_seed = 10000000000 * (1 + args.seed) + item["seed"]
             rng = torch.Generator().manual_seed(noise_seed)

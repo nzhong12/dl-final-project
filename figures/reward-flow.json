@@ -1,0 +1,44 @@
+{
+  "seed": 0,
+  "update": 100,
+  "layout": "c583d8e6ea23b70a",
+  "rep": 1,
+  "start": "#######\n#     #\n#  @ *#\n# *  ##\n###   #\n#   # #\n#######",
+  "steps": 60,
+  "split": "train",
+  "selection": "first distinct pair needing at least two moves with an orientation effect; illustrative only",
+  "A": {
+    "board": "#######\n# @   #\n# $ $.#\n# .  ##\n###   #\n#   # #\n#######",
+    "mirror": "#######\n#   @ #\n#.$ $ #\n##  . #\n#   ###\n# #   #\n#######",
+    "scores": {
+      "shortest_moves": 3,
+      "train_astar": 5,
+      "mirror_astar": 3,
+      "alternate_astar": 3,
+      "bfs": 17,
+      "fifo_astar": 7,
+      "train_astar_status": "solved",
+      "mirror_astar_status": "solved",
+      "alternate_astar_status": "solved",
+      "bfs_status": "solved",
+      "fifo_astar_status": "solved"
+    }
+  },
+  "B": {
+    "board": "#######\n#     #\n#    *#\n# .  ##\n###$  #\n# @ # #\n#######",
+    "mirror": "#######\n#     #\n#*    #\n##  . #\n#  $###\n# # @ #\n#######",
+    "scores": {
+      "shortest_moves": 5,
+      "train_astar": 7,
+      "mirror_astar": 8,
+      "alternate_astar": 8,
+      "bfs": 23,
+      "fifo_astar": 10,
+      "train_astar_status": "solved",
+      "mirror_astar_status": "solved",
+      "alternate_astar_status": "solved",
+      "bfs_status": "solved",
+      "fifo_astar_status": "solved"
+    }
+  }
+}
