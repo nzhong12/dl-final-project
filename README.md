@@ -1,6 +1,6 @@
-Reward overfitting in Sokoban
+** Reward overfitting in Sokoban **
 
-We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are harder across different solvers, or mostly learns to slow down the one used for training.
+We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are truly HARDER to solve across different solvers, or mostly learns to simply overfit to and slow down the solver used for training! 
 
 We plan to use PPO to train a small CNN with a policy head and a value head. The CNN sees the walls, goals, boxes, and player position. The policy head chooses a move and the value head estimates the reward it expects to get. Generation starts with the puzzle solved, then uses legal walks and pulls to move backward. Keeping those moves gives us a solution for every puzzle.
 
@@ -8,9 +8,7 @@ We will train two separate copies of this same architecture. A gets rewarded for
 
 We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also need to account for the extra compute.
 
-The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. These are questions to test, not results we already have.
-
-The current code is the starting setup for this experiment. Training is still to come.
+The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. These are questions to test, not results we already have. 
 
 Data
 
