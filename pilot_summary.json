@@ -1,0 +1,230 @@
+{
+  "fifo_7x7": {
+    "kind": "random baseline, not PPO results",
+    "config": {
+      "count": 100,
+      "seed": 7,
+      "size": 7,
+      "boxes": 2,
+      "walls": 4,
+      "steps": 60,
+      "layouts": 8,
+      "split": "valid",
+      "max_expansions": 10000,
+      "out": "results/random_seed7",
+      "tie_break": "fifo"
+    },
+    "python": "3.14.2",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "puzzles": 100,
+    "seconds": 0.21604554099030793,
+    "puzzles_per_second": 462.8653733912802,
+    "certificates_verified": 100,
+    "unique_up_to_horizontal_mirror": 62,
+    "already_solved_fraction": 0.07,
+    "mean_pulls": 2.34,
+    "solvers": {
+      "astar_train": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 5.5,
+        "total_expanded": 3378,
+        "seconds": 0.024310706881806254
+      },
+      "astar_mirror": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 5.5,
+        "total_expanded": 3378,
+        "seconds": 0.023861789843067527
+      },
+      "astar_other": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 5.5,
+        "total_expanded": 3378,
+        "seconds": 0.02388766477815807
+      },
+      "bfs": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 15.0,
+        "total_expanded": 8553,
+        "seconds": 0.057269709184765816
+      }
+    },
+    "nontrivial_pairs_with_different_mirror_counts": 0,
+    "nontrivial_pairs": 93
+  },
+  "fifo_8x8": {
+    "kind": "random baseline, not PPO results",
+    "config": {
+      "count": 100,
+      "seed": 7,
+      "size": 8,
+      "boxes": 3,
+      "walls": 5,
+      "steps": 200,
+      "layouts": 8,
+      "split": "valid",
+      "max_expansions": 10000,
+      "out": "results/random_8x8",
+      "tie_break": "fifo"
+    },
+    "python": "3.14.2",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "puzzles": 100,
+    "seconds": 4.375272250035778,
+    "puzzles_per_second": 22.855720578115402,
+    "certificates_verified": 100,
+    "unique_up_to_horizontal_mirror": 82,
+    "already_solved_fraction": 0.01,
+    "mean_pulls": 6.41,
+    "solvers": {
+      "astar_train": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 188.0,
+        "total_expanded": 86681,
+        "seconds": 0.7020972955506295
+      },
+      "astar_mirror": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 188.0,
+        "total_expanded": 86681,
+        "seconds": 0.7040930374059826
+      },
+      "astar_other": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 188.0,
+        "total_expanded": 86681,
+        "seconds": 0.7057110473979264
+      },
+      "bfs": {
+        "solved": 85,
+        "node_limit": 15,
+        "median_expanded_solved_only": 340,
+        "total_expanded": 250545,
+        "seconds": 1.9704925874248147
+      }
+    },
+    "nontrivial_pairs_with_different_mirror_counts": 0,
+    "nontrivial_pairs": 97
+  },
+  "low_h_7x7": {
+    "kind": "random baseline, not PPO results",
+    "config": {
+      "count": 100,
+      "seed": 7,
+      "size": 7,
+      "boxes": 2,
+      "walls": 4,
+      "steps": 60,
+      "layouts": 8,
+      "split": "valid",
+      "max_expansions": 10000,
+      "tie_break": "low_h",
+      "out": "results/low_h_7x7"
+    },
+    "python": "3.14.2",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "puzzles": 100,
+    "seconds": 0.2195416670292616,
+    "puzzles_per_second": 455.49440046235736,
+    "certificates_verified": 100,
+    "unique_up_to_horizontal_mirror": 62,
+    "already_solved_fraction": 0.07,
+    "mean_pulls": 2.34,
+    "solvers": {
+      "astar_train": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 4.0,
+        "total_expanded": 2439,
+        "seconds": 0.021176913753151894
+      },
+      "astar_mirror": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 3.5,
+        "total_expanded": 2453,
+        "seconds": 0.02026966563425958
+      },
+      "astar_other": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 3.5,
+        "total_expanded": 2425,
+        "seconds": 0.019633584190160036
+      },
+      "bfs": {
+        "solved": 100,
+        "node_limit": 0,
+        "median_expanded_solved_only": 15.0,
+        "total_expanded": 8553,
+        "seconds": 0.06395737640559673
+      }
+    },
+    "nontrivial_pairs_with_different_mirror_counts": 27,
+    "nontrivial_pairs": 93
+  },
+  "low_h_8x8": {
+    "kind": "random baseline, not PPO results",
+    "config": {
+      "count": 100,
+      "seed": 7,
+      "size": 8,
+      "boxes": 3,
+      "walls": 5,
+      "steps": 200,
+      "layouts": 8,
+      "split": "valid",
+      "max_expansions": 10000,
+      "tie_break": "low_h",
+      "out": "results/low_h_8x8"
+    },
+    "python": "3.14.2",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "puzzles": 100,
+    "seconds": 4.030759791843593,
+    "puzzles_per_second": 24.809218401541585,
+    "certificates_verified": 100,
+    "unique_up_to_horizontal_mirror": 82,
+    "already_solved_fraction": 0.01,
+    "mean_pulls": 6.41,
+    "solvers": {
+      "astar_train": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 122.0,
+        "total_expanded": 68210,
+        "seconds": 0.5994687490165234
+      },
+      "astar_mirror": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 124.0,
+        "total_expanded": 68216,
+        "seconds": 0.5790094546973705
+      },
+      "astar_other": {
+        "solved": 98,
+        "node_limit": 2,
+        "median_expanded_solved_only": 123.0,
+        "total_expanded": 68207,
+        "seconds": 0.5788469188846648
+      },
+      "bfs": {
+        "solved": 85,
+        "node_limit": 15,
+        "median_expanded_solved_only": 340,
+        "total_expanded": 250545,
+        "seconds": 1.9787207061890513
+      }
+    },
+    "nontrivial_pairs_with_different_mirror_counts": 58,
+    "nontrivial_pairs": 97
+  }
+}

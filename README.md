@@ -1,0 +1,29 @@
+Reward overfitting in Sokoban
+
+We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are harder across different solvers, or mostly learns to slow down the one used for training.
+
+We plan to use PPO to train a small CNN with a policy head and a value head. The CNN sees the walls, goals, boxes, and player position. The policy head chooses a move and the value head estimates the reward it expects to get. Generation starts with the puzzle solved, then uses legal walks and pulls to move backward. Keeping those moves gives us a solution for every puzzle.
+
+We will train two separate copies of this same architecture. A gets rewarded for how many positions A* expands before solving its puzzle. B gets the average count for the puzzle and its mirror, meaning the whole board flipped left to right. Mirroring keeps the shortest solution length the same, but the solver's search order can make one version take more work. Averaging might reduce how much the model benefits from that difference.
+
+We will compare checkpoints on new layouts using a different A* search order, BFS, and a random puzzle generator as the baseline. We will measure search effort, shortest solution length, repeated puzzles, and how often solvers hit their limits. B needs two scoring calls per puzzle, so we also need to account for the extra compute.
+
+The result we are looking for is a gap between training scores and performance with other graders. If A's training score rises without a similar improvement elsewhere, that would suggest it learned something specific to its grader. If B's puzzles take more work across other graders while staying varied, that would support averaging as a way to reduce that dependence. We might also find little difference between A and B. These are questions to test, not results we already have.
+
+The current code is the starting setup for this experiment. Training is still to come.
+
+Data
+
+We generate our own boards, starting with 7x7 rooms and two boxes. We keep separate wall layouts for training, validation, and testing, with rotated and mirrored copies in the same split. PPO will learn from the moves it takes and the scores those puzzles get. It does not need a fixed dataset of ideal puzzles to copy.
+
+DeepMind also provides Boxoban, a public dataset of 10x10 puzzles with four boxes. That could be useful for a later experiment, but our current code does not use it. We are starting smaller so we can afford repeated solver calls during training. Dataset: https://github.com/google-deepmind/boxoban-levels
+
+Related work
+
+Coste et al., Reward Model Ensembles Help Mitigate Overoptimization (ICLR 2024), find that conservative scoring across several reward models reduces overoptimization in their PPO experiments. That gives us a reason to test more than one score, although our mirror average is a different method. Paper: https://arxiv.org/abs/2310.02743
+
+Eisenstein et al., Helping or Herding? (COLM 2024), show that reward ensembles can help but still fail when the models share the same mistakes. This matters here because a puzzle and its mirror still use the same solver. Averaging does not automatically remove its weaknesses. Paper: https://arxiv.org/abs/2312.09244
+
+Liu et al., RRM (ICLR 2025), study reward models that confuse quality with details like response length and formatting. They use data augmentation to reduce those effects. Our related question is whether board orientation changes the reward without changing the shortest solution. These papers study learned language model rewards, so their results do not establish that our solver setup will behave the same way. Paper: https://arxiv.org/abs/2409.13156
+
+For Sokoban, Khalifa et al.'s PCGRL (2020) already uses PPO to learn level generation. More recently, Siper et al. (2026) use language models to evolve Python generators for Sokoban and other games. Our focus is the comparison between scoring rules and whether their difficulty carries over to other graders. Papers: https://arxiv.org/abs/2001.09212 and https://arxiv.org/abs/2608.17947
