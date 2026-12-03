@@ -1,0 +1,33 @@
+Results so far
+
+A gets the original A* score. B gets the average score of the puzzle and its mirror. Random picks legal backward moves without a trained model.
+
+We trained each method three times with different random seeds, with 3,200 puzzle episodes per model. The comparisons below combine 1,536 validation samples per condition. More positions explored means more search work for that solver, not necessarily more difficulty for a person.
+
+1. A increased average search effort on other solvers too.
+Stats: Average positions explored went from 28.3 for random to 49.3 for A on the training A*. On other A* ordering, it went from 28.3 to 49.3. On FIFO A*, 38.8 to 67.5. On BFS, 101.0 to 187.5.
+Finding: A increased average search effort beyond its training solver. So far, we can't say A only learned to slow down its training A*.
+
+2. Mirror averaging did not consistently help.
+Stats: A versus B averaged 49.3 versus 30.0 positions on other A* ordering, 67.5 versus 40.7 on FIFO A*, and 187.5 versus 109.1 on BFS. B won in one seed and lost in two on all three EVALS.
+Finding: B was worse overall in this setup. We haven't found a consistent benefit from averaging.
+
+3. The average doesn't tell the whole story.
+Stats: Average BFS counts were 101.0 for random, 187.5 for A, and 109.1 for B. Median BFS counts were 31, 31, and 19 respectively.
+Finding: A increased the average but not the median. That doesn't mean a typical puzzle became harder.
+
+4. The orientation effect was small.
+Stats: At update 100, the mean absolute original versus mirror gap was 0.67, 0.69, and 0.67 positions for A across the three seeds. For B it was 0.65, 0.53, and 0.46. A's early gaps at update 1 were 0.79, 0.74, and 0.69.
+Finding: B had smaller absolute gaps, but A's gaps also decreased. We haven't shown that A learned to exploit orientation. B's smaller gaps also didn't lead to better transfer overall.
+
+5. Both models repeated more puzzles. A also made longer solutions.
+Stats: Out of 1,536 samples, random had 982 unique puzzle configurations, A had 508, and B had 459. Average shortest solutions were 5.3 moves for random, 6.1 for A, and 5.1 for B.
+Finding: Both trained models repeated more puzzles. A also made longer solutions on average, which could explain some of its higher search counts.
+
+6. The extra scoring cost did not give B a consistent advantage.
+Stats: Across three seeds, A used 9,600 training solver calls and B used 19,200. Comparing B at 50 updates with A at 100 matches solver call counts. B's average BFS count was then 134.5 versus A's 187.5, and B still won only one seed.
+Finding: The same pattern appeared when matching scoring calls, not just training episodes. This matches call counts, not exact runtime.
+
+All searches in these EVALS finished within the limit. This is still a small experiment with three training seeds and 32 validation layouts. We shouldn't generalize these results to all Sokoban puzzles.
+
+Next: compare puzzles with similar solution lengths, then check whether slightly larger puzzles have a stronger orientation effect before doing more training.

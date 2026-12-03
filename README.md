@@ -53,11 +53,13 @@ Both commands use the same initial weights and training layout sequence for the 
 
 For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and vary `--seed` for independent training replicates. The logged scores come from the training layouts. Compare checkpoints on held-out layouts before drawing conclusions about transfer. Equal numbers of puzzles give the mirror setting twice as many solver calls.
 
+The current three seed validation results are in [results-plain.txt](results-plain.txt). Each finding includes the numbers behind it. The matching raw scores, training logs, layout splits, and all saved checkpoints are in [results/paired](results/paired). These are separate from the earlier test results below.
+
 ### Earlier test experiment
 
 We trained each reward setting for 100 updates on the same 32 layouts, then evaluated each seed on 32 unseen layouts. Across three seeds and 16 samples per test layout, single-reward puzzles averaged 36.1 alternate A* expansions and 137.4 BFS expansions. Mirror-reward puzzles averaged 29.3 and 104.9, respectively. Mirror scored higher for one of the three seeds. All puzzles were solved within the search limit.
 
-For new experiments, install NumPy alongside PyTorch and run from the repo root. To generate the diagram, install Pillow 10.1 or later. The commands below now use validation layouts. The numbers above came from the earlier test run, not these new validation outputs.
+For new experiments, install NumPy alongside PyTorch and run from the repo root. To generate the diagram, install Pillow 10.1 or later. The commands below use validation layouts and a fresh results/reproduction folder so they do not overwrite the saved runs. The numbers above came from the earlier test run, not these new validation outputs.
 
 FIFO A* is an extra EVAL. When search priorities tie, it checks the position added first instead of preferring the one closer to a goal. This changes the solver's search behavior without changing the training reward. It is still A*, not a new solver family.
 
@@ -68,13 +70,13 @@ Evaluation defaults to validation layouts. Use --split test explicitly for a fin
 ```sh
 for seed in 0 1 2; do
   for setting in single mirror; do
-    python train.py --setting "$setting" --seed "$seed" --updates 100 --layouts 32 --out "results/paired/$setting-$seed"
+    python train.py --setting "$setting" --seed "$seed" --updates 100 --layouts 32 --out "results/reproduction/$setting-$seed"
   done
-  python evaluate_transfer.py results/paired --seed "$seed"
-  python check_orientation.py results/paired --seed "$seed"
+  python evaluate_transfer.py results/reproduction --seed "$seed"
+  python check_orientation.py results/reproduction --seed "$seed"
 done
-python summarize_transfer.py results/paired
-python plot_transfer.py results/paired figures/reward-flow.png
+python summarize_transfer.py results/reproduction
+python plot_transfer.py results/reproduction figures/reward-flow.png
 ```
 
 The diagram also saves figures/reward-flow.json with the exact boards, scores and example selection rule. It uses the first distinct pair needing at least two solution moves with an orientation difference. It is an illustration of the method, not a representative sample of all results.

@@ -1,0 +1,47 @@
+[
+  {
+    "job": "train-single-1",
+    "seconds": 41.59,
+    "child_peak_rss_bytes": 321699840
+  },
+  {
+    "job": "train-mirror-1",
+    "seconds": 46.9,
+    "child_peak_rss_bytes": 321699840
+  },
+  {
+    "job": "evaluate-valid-1",
+    "seconds": 8.68,
+    "child_peak_rss_bytes": 321699840
+  },
+  {
+    "job": "orientation-valid-1",
+    "seconds": 8.86,
+    "child_peak_rss_bytes": 321699840
+  },
+  {
+    "job": "train-single-2",
+    "seconds": 42.6,
+    "child_peak_rss_bytes": 340983808
+  },
+  {
+    "job": "train-mirror-2",
+    "seconds": 41.28,
+    "child_peak_rss_bytes": 347045888
+  },
+  {
+    "job": "evaluate-valid-2",
+    "seconds": 9.58,
+    "child_peak_rss_bytes": 347045888
+  },
+  {
+    "job": "orientation-valid-2",
+    "seconds": 11.51,
+    "child_peak_rss_bytes": 347045888
+  },
+  {
+    "job": "summarize-valid",
+    "seconds": 0.5,
+    "child_peak_rss_bytes": 347045888
+  }
+]
