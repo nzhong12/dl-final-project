@@ -1,0 +1,1097 @@
+{
+  "random": {
+    "n": 1536,
+    "unique": 1164,
+    "trivial": 281,
+    "shortest_mean_solved": 5.840494791666667,
+    "solvers": {
+      "train_astar": {
+        "mean": 63.280598958333336,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "mirror_astar": {
+        "mean": 63.442708333333336,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "alternate_astar": {
+        "mean": 63.336588541666664,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "bfs": {
+        "mean": 292.91639451338995,
+        "median": 32,
+        "completed": 1531,
+        "completion_fraction": 0.9967447916666666,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1531,
+          "node_limit": 5
+        }
+      },
+      "fifo_astar": {
+        "mean": 82.45863192182411,
+        "median": 18,
+        "completed": 1535,
+        "completion_fraction": 0.9993489583333334,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1535,
+          "node_limit": 1
+        }
+      }
+    }
+  },
+  "single_100": {
+    "n": 1536,
+    "unique": 486,
+    "trivial": 272,
+    "shortest_mean_solved": 6.987630208333333,
+    "solvers": {
+      "train_astar": {
+        "mean": 100.716796875,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "mirror_astar": {
+        "mean": 101.04166666666667,
+        "median": 14.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "alternate_astar": {
+        "mean": 100.6796875,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "bfs": {
+        "mean": 574.7948548812665,
+        "median": 55.0,
+        "completed": 1516,
+        "completion_fraction": 0.9869791666666666,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1516,
+          "node_limit": 20
+        }
+      },
+      "fifo_astar": {
+        "mean": 131.9445893089961,
+        "median": 21.0,
+        "completed": 1534,
+        "completion_fraction": 0.9986979166666666,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1534,
+          "node_limit": 2
+        }
+      }
+    }
+  },
+  "mirror_100": {
+    "n": 1536,
+    "unique": 530,
+    "trivial": 364,
+    "shortest_mean_solved": 5.682942708333333,
+    "solvers": {
+      "train_astar": {
+        "mean": 52.707682291666664,
+        "median": 9.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "mirror_astar": {
+        "mean": 52.826822916666664,
+        "median": 9.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "alternate_astar": {
+        "mean": 52.497395833333336,
+        "median": 9.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      },
+      "bfs": {
+        "mean": 407.1462140992167,
+        "median": 23.0,
+        "completed": 1532,
+        "completion_fraction": 0.9973958333333334,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1532,
+          "node_limit": 4
+        }
+      },
+      "fifo_astar": {
+        "mean": 77.982421875,
+        "median": 13.0,
+        "completed": 1536,
+        "completion_fraction": 1.0,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1536
+        }
+      }
+    }
+  },
+  "mirror_50": {
+    "n": 1536,
+    "unique": 752,
+    "trivial": 198,
+    "shortest_mean_solved": 7.434527687296417,
+    "solvers": {
+      "train_astar": {
+        "mean": 126.60065146579805,
+        "median": 17,
+        "completed": 1535,
+        "completion_fraction": 0.9993489583333334,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1535,
+          "node_limit": 1
+        }
+      },
+      "mirror_astar": {
+        "mean": 126.8586319218241,
+        "median": 17,
+        "completed": 1535,
+        "completion_fraction": 0.9993489583333334,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1535,
+          "node_limit": 1
+        }
+      },
+      "alternate_astar": {
+        "mean": 126.59934853420195,
+        "median": 17,
+        "completed": 1535,
+        "completion_fraction": 0.9993489583333334,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1535,
+          "node_limit": 1
+        }
+      },
+      "bfs": {
+        "mean": 535.536,
+        "median": 55.0,
+        "completed": 1500,
+        "completion_fraction": 0.9765625,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1500,
+          "node_limit": 36
+        }
+      },
+      "fifo_astar": {
+        "mean": 170.4413298565841,
+        "median": 24.0,
+        "completed": 1534,
+        "completion_fraction": 0.9986979166666666,
+        "effort_scope": "completed solves only",
+        "status": {
+          "solved": 1534,
+          "node_limit": 2
+        }
+      }
+    }
+  },
+  "split": "valid",
+  "seeds": {
+    "0": {
+      "random": {
+        "n": 512,
+        "unique": 450,
+        "trivial": 96,
+        "shortest_mean_solved": 5.94921875,
+        "solvers": {
+          "train_astar": {
+            "mean": 77.111328125,
+            "median": 14.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 77.251953125,
+            "median": 14.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 77.150390625,
+            "median": 14.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 318.78388998035365,
+            "median": 34,
+            "completed": 509,
+            "completion_fraction": 0.994140625,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 509,
+              "node_limit": 3
+            }
+          },
+          "fifo_astar": {
+            "mean": 86.01956947162427,
+            "median": 19,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          }
+        }
+      },
+      "single_100": {
+        "n": 512,
+        "unique": 182,
+        "trivial": 85,
+        "shortest_mean_solved": 6.86328125,
+        "solvers": {
+          "train_astar": {
+            "mean": 64.18359375,
+            "median": 15.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 64.826171875,
+            "median": 17.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 64.275390625,
+            "median": 16.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 504.419921875,
+            "median": 73.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "fifo_astar": {
+            "mean": 96.927734375,
+            "median": 24.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "mirror_100": {
+        "n": 512,
+        "unique": 214,
+        "trivial": 112,
+        "shortest_mean_solved": 5.39453125,
+        "solvers": {
+          "train_astar": {
+            "mean": 52.05859375,
+            "median": 8.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 52.19140625,
+            "median": 8.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 52.0078125,
+            "median": 8.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 369.23968565815323,
+            "median": 19,
+            "completed": 509,
+            "completion_fraction": 0.994140625,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 509,
+              "node_limit": 3
+            }
+          },
+          "fifo_astar": {
+            "mean": 76.525390625,
+            "median": 11.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "mirror_50": {
+        "n": 512,
+        "unique": 345,
+        "trivial": 80,
+        "shortest_mean_solved": 6.67578125,
+        "solvers": {
+          "train_astar": {
+            "mean": 92.05078125,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 92.376953125,
+            "median": 15.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 92.302734375,
+            "median": 15.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 434.4234592445328,
+            "median": 46,
+            "completed": 503,
+            "completion_fraction": 0.982421875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 503,
+              "node_limit": 9
+            }
+          },
+          "fifo_astar": {
+            "mean": 131.740234375,
+            "median": 21.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      }
+    },
+    "1": {
+      "random": {
+        "n": 512,
+        "unique": 451,
+        "trivial": 93,
+        "shortest_mean_solved": 5.650390625,
+        "solvers": {
+          "train_astar": {
+            "mean": 49.16796875,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 49.357421875,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 49.126953125,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 260.81640625,
+            "median": 31.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "fifo_astar": {
+            "mean": 69.228515625,
+            "median": 17.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "single_100": {
+        "n": 512,
+        "unique": 238,
+        "trivial": 62,
+        "shortest_mean_solved": 8.1640625,
+        "solvers": {
+          "train_astar": {
+            "mean": 162.068359375,
+            "median": 16.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 162.27734375,
+            "median": 18.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 162.099609375,
+            "median": 16.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 720.2570850202429,
+            "median": 71.0,
+            "completed": 494,
+            "completion_fraction": 0.96484375,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 494,
+              "node_limit": 18
+            }
+          },
+          "fifo_astar": {
+            "mean": 209.33463796477494,
+            "median": 24,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          }
+        }
+      },
+      "mirror_100": {
+        "n": 512,
+        "unique": 213,
+        "trivial": 120,
+        "shortest_mean_solved": 6.09375,
+        "solvers": {
+          "train_astar": {
+            "mean": 45.818359375,
+            "median": 11.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 46,
+            "median": 11.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 45.537109375,
+            "median": 11.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 286.9745596868884,
+            "median": 26,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "node_limit": 1,
+              "solved": 511
+            }
+          },
+          "fifo_astar": {
+            "mean": 64.923828125,
+            "median": 15.5,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "mirror_50": {
+        "n": 512,
+        "unique": 295,
+        "trivial": 63,
+        "shortest_mean_solved": 8.2734375,
+        "solvers": {
+          "train_astar": {
+            "mean": 148.02734375,
+            "median": 24.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 148.30859375,
+            "median": 25.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 148.01953125,
+            "median": 24.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 668.712,
+            "median": 75.0,
+            "completed": 500,
+            "completion_fraction": 0.9765625,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 500,
+              "node_limit": 12
+            }
+          },
+          "fifo_astar": {
+            "mean": 204.37890625,
+            "median": 30.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "random": {
+        "n": 512,
+        "unique": 443,
+        "trivial": 92,
+        "shortest_mean_solved": 5.921875,
+        "solvers": {
+          "train_astar": {
+            "mean": 63.5625,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 63.71875,
+            "median": 14.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 63.732421875,
+            "median": 13.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 299.3254901960784,
+            "median": 32.0,
+            "completed": 510,
+            "completion_fraction": 0.99609375,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 510,
+              "node_limit": 2
+            }
+          },
+          "fifo_astar": {
+            "mean": 92.134765625,
+            "median": 18.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "single_100": {
+        "n": 512,
+        "unique": 181,
+        "trivial": 125,
+        "shortest_mean_solved": 5.935546875,
+        "solvers": {
+          "train_astar": {
+            "mean": 75.8984375,
+            "median": 10.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 76.021484375,
+            "median": 9.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 75.6640625,
+            "median": 9.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 504.5470588235294,
+            "median": 24.0,
+            "completed": 510,
+            "completion_fraction": 0.99609375,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 510,
+              "node_limit": 2
+            }
+          },
+          "fifo_astar": {
+            "mean": 89.6399217221135,
+            "median": 13,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          }
+        }
+      },
+      "mirror_100": {
+        "n": 512,
+        "unique": 212,
+        "trivial": 132,
+        "shortest_mean_solved": 5.560546875,
+        "solvers": {
+          "train_astar": {
+            "mean": 60.24609375,
+            "median": 10.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "mirror_astar": {
+            "mean": 60.2890625,
+            "median": 10.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "alternate_astar": {
+            "mean": 59.947265625,
+            "median": 9.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "bfs": {
+            "mean": 564.767578125,
+            "median": 26.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          },
+          "fifo_astar": {
+            "mean": 92.498046875,
+            "median": 14.0,
+            "completed": 512,
+            "completion_fraction": 1.0,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 512
+            }
+          }
+        }
+      },
+      "mirror_50": {
+        "n": 512,
+        "unique": 243,
+        "trivial": 55,
+        "shortest_mean_solved": 7.354207436399217,
+        "solvers": {
+          "train_astar": {
+            "mean": 139.7495107632094,
+            "median": 13,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          },
+          "mirror_astar": {
+            "mean": 139.91585127201566,
+            "median": 14,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          },
+          "alternate_astar": {
+            "mean": 139.50097847358123,
+            "median": 12,
+            "completed": 511,
+            "completion_fraction": 0.998046875,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 511,
+              "node_limit": 1
+            }
+          },
+          "bfs": {
+            "mean": 503.8893360160966,
+            "median": 39,
+            "completed": 497,
+            "completion_fraction": 0.970703125,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 497,
+              "node_limit": 15
+            }
+          },
+          "fifo_astar": {
+            "mean": 175.2235294117647,
+            "median": 21.0,
+            "completed": 510,
+            "completion_fraction": 0.99609375,
+            "effort_scope": "completed solves only",
+            "status": {
+              "solved": 510,
+              "node_limit": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "mirror_100_vs_single_100": {
+      "alternate_astar": {
+        "mean_diff": -48.182291666666664,
+        "seed_diffs": [
+          -12.267578125,
+          -116.5625,
+          -15.716796875
+        ],
+        "layout_wins": 13,
+        "layout_ties": 0,
+        "layout_losses": 19,
+        "paired_layout_bootstrap_interval_fixed_seeds": [
+          -98.97286783854166,
+          -7.019498697916704
+        ]
+      },
+      "bfs": {
+        "mean_diff": null,
+        "incomplete_searches": 24,
+        "reason": "comparison withheld because some searches did not finish"
+      },
+      "fifo_astar": {
+        "mean_diff": null,
+        "incomplete_searches": 2,
+        "reason": "comparison withheld because some searches did not finish"
+      }
+    },
+    "mirror_50_vs_single_100": {
+      "alternate_astar": {
+        "mean_diff": null,
+        "incomplete_searches": 1,
+        "reason": "comparison withheld because some searches did not finish"
+      },
+      "bfs": {
+        "mean_diff": null,
+        "incomplete_searches": 56,
+        "reason": "comparison withheld because some searches did not finish"
+      },
+      "fifo_astar": {
+        "mean_diff": null,
+        "incomplete_searches": 4,
+        "reason": "comparison withheld because some searches did not finish"
+      }
+    },
+    "single_100_vs_random": {
+      "alternate_astar": {
+        "mean_diff": 37.343098958333336,
+        "seed_diffs": [
+          -12.875,
+          112.97265625,
+          11.931640625
+        ],
+        "layout_wins": 17,
+        "layout_ties": 0,
+        "layout_losses": 15,
+        "paired_layout_bootstrap_interval_fixed_seeds": [
+          -4.393766276041665,
+          87.19780273437497
+        ]
+      },
+      "bfs": {
+        "mean_diff": null,
+        "incomplete_searches": 25,
+        "reason": "comparison withheld because some searches did not finish"
+      },
+      "fifo_astar": {
+        "mean_diff": null,
+        "incomplete_searches": 3,
+        "reason": "comparison withheld because some searches did not finish"
+      }
+    },
+    "mirror_100_vs_random": {
+      "alternate_astar": {
+        "mean_diff": -10.839192708333334,
+        "seed_diffs": [
+          -25.142578125,
+          -3.58984375,
+          -3.78515625
+        ],
+        "layout_wins": 12,
+        "layout_ties": 0,
+        "layout_losses": 20,
+        "paired_layout_bootstrap_interval_fixed_seeds": [
+          -34.09446614583334,
+          13.070556640624996
+        ]
+      },
+      "bfs": {
+        "mean_diff": null,
+        "incomplete_searches": 9,
+        "reason": "comparison withheld because some searches did not finish"
+      },
+      "fifo_astar": {
+        "mean_diff": null,
+        "incomplete_searches": 1,
+        "reason": "comparison withheld because some searches did not finish"
+      }
+    }
+  },
+  "training": {
+    "single-0": {
+      "calls": 3200,
+      "first_10_mean_reward": 58.175,
+      "last_10_mean_reward": 95.753125
+    },
+    "mirror-0": {
+      "calls": 6400,
+      "first_10_mean_reward": 71.215625,
+      "last_10_mean_reward": 55.6
+    },
+    "single-1": {
+      "calls": 3200,
+      "first_10_mean_reward": 118.240625,
+      "last_10_mean_reward": 223.615625
+    },
+    "mirror-1": {
+      "calls": 6400,
+      "first_10_mean_reward": 60.1265625,
+      "last_10_mean_reward": 127.746875
+    },
+    "single-2": {
+      "calls": 3200,
+      "first_10_mean_reward": 89.509375,
+      "last_10_mean_reward": 159.425
+    },
+    "mirror-2": {
+      "calls": 6400,
+      "first_10_mean_reward": 86.6875,
+      "last_10_mean_reward": 71.4859375
+    }
+  }
+}

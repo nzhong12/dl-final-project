@@ -55,6 +55,16 @@ For GPU runs, pass `--device cuda`. Keep `--layout-seed` fixed across runs and v
 
 The current three seed validation results are in [results-plain.txt](results-plain.txt). Each finding includes the numbers behind it. The matching raw scores, training logs, layout splits, and all saved checkpoints are in [results/paired](results/paired). These are separate from the earlier test results below.
 
+The larger board experiment trains fresh A and B models on 8x8 boards with three boxes and six inner walls. Both keep the same 60 move generation budget, 100 updates, 32 episodes per update, and three training seeds. The CNN uses the same layer design, with a larger input and flattened layer for the larger board. Results and checkpoints go in results/larger_paired. This compares two board settings, not board size alone, since the box and wall counts also change.
+
+To repeat the full larger board experiment in a new folder:
+
+```sh
+python run_larger_boards.py --out results/larger_repeat
+```
+
+This trains both rewards, evaluates the saved models with all five solver configurations, checks orientation at updates 1 and 100, and compares puzzles at matching solution lengths. It also evaluates B at update 50 to match A's training solver call count. Capped searches stay marked separately. The length comparison only uses shared positive lengths and puzzles completed by all three evaluation solvers.
+
 ### Earlier test experiment
 
 We trained each reward setting for 100 updates on the same 32 layouts, then evaluated each seed on 32 unseen layouts. Across three seeds and 16 samples per test layout, single-reward puzzles averaged 36.1 alternate A* expansions and 137.4 BFS expansions. Mirror-reward puzzles averaged 29.3 and 104.9, respectively. Mirror scored higher for one of the three seeds. All puzzles were solved within the search limit.

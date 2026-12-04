@@ -2,7 +2,7 @@ Results so far
 
 A gets the original A* score. B gets the average score of the puzzle and its mirror. Random picks legal backward moves without a trained model.
 
-We trained each method three times with different random seeds, with 3,200 puzzle episodes per model. The comparisons below combine 1,536 validation samples per condition. More positions explored means more search work for that solver, not necessarily more difficulty for a person.
+For the original 7x7 boards with two boxes and four inner walls, we trained each method three times with different random seeds, with 3,200 puzzle episodes per model. The comparisons below combine 1,536 validation samples per condition. More positions explored means more search work for that solver, not necessarily more difficulty for a person.
 
 1. A increased average search effort on other solvers too.
 Stats: Average positions explored went from 28.3 for random to 49.3 for A on the training A*. On other A* ordering, it went from 28.3 to 49.3. On FIFO A*, 38.8 to 67.5. On BFS, 101.0 to 187.5.
@@ -30,4 +30,40 @@ Finding: The same pattern appeared when matching scoring calls, not just trainin
 
 All searches in these EVALS finished within the limit. This is still a small experiment with three training seeds and 32 validation layouts. We shouldn't generalize these results to all Sokoban puzzles.
 
-Next: compare puzzles with similar solution lengths, then check whether slightly larger puzzles have a stronger orientation effect before doing more training.
+7. Matching solution length reduced the gap, but B still did not win consistently.
+Stats: After giving A and B the same mix of positive solution lengths within each seed, average BFS counts were 132.5 versus 140.5, 100.0 versus 79.9, and 118.2 versus 104.0. B was 6.1% higher, 20.1% lower, and 12.0% lower. This kept 385/429, 380/413, and 417/369 A/B samples out of 512 each.
+Finding: The gap got smaller when we matched lengths. B still lost in two of the three runs. Matching both layout and length kept the same BFS direction in all three seeds. Counting each puzzle configuration once also kept that direction when matching length alone. Matching both layout and length after removing repeats left very little data, so that check is inconclusive. We only compare lengths both models made enough times. This helps check the length issue, but it does not prove what caused the gap.
+
+8. We trained A and B on larger boards too.
+Setup: 8x8 boards, three boxes, six inner walls. Both models kept the same 60 move generation budget and 100 updates of 32 episodes. Three training seeds per method means 19,200 new training episodes. Each condition has 1,536 validation samples. This changes the whole board setting, not just its size.
+
+Average positions explored, completed searches only:
+Solver | A | B | A hit limit | B hit limit
+Different order A* | 100.7 | 52.5 | 0 | 0
+FIFO A* | 131.9 | 78.0 | 2 | 0
+BFS | 574.8 | 407.2 | 20 | 4
+
+Finding: B had lower average different order A* scores in all three seeds. All those searches finished, so that comparison is clear. The BFS and FIFO averages leave out capped puzzles. They are not exact overall averages, so we shouldn't use them alone to rank every generated puzzle. Random generation averaged 63.3 on different order A*.
+
+9. Matching length gives a mixed result on larger boards.
+Seed | A BFS | B BFS | B change | A samples kept | B samples kept
+0 | 278.6 | 323.9 | +16.3% | 406/512 | 379/512
+1 | 645.1 | 344.0 | -46.7% | 385/512 | 386/512
+2 | 444.3 | 726.7 | +63.5% | 361/512 | 364/512
+
+These give both methods the same mix of positive solution lengths and only use puzzles completed by all three evaluation solvers. B takes more search in two seeds here. But when we also match the starting layout, its BFS changes are -60.0%, -0.6%, and +2.8%, with fewer samples kept. Removing repeated puzzles also changes the pattern. So this isn't a stable win for B. Which layouts and repeated puzzles we include matters too.
+
+10. Mirroring still changes the score only a little.
+Stats: The final average absolute mirror gaps were 1.02, 0.96, and 0.76 positions for A, versus 0.76, 0.67, and 0.79 for B. A's early gaps were 0.72, 0.94, and 0.89. B produced 530 unique puzzles versus A's 486, but it also produced more already solved boards, 364 versus 272. Average shortest solutions were 5.7 moves for B and 7.0 for A.
+Finding: B was a little more varied here, but it also made more trivial puzzles. We still don't see clear evidence that A learned a large orientation exploit.
+
+The B checkpoint at update 50 is saved and evaluated too. It matches A's 100 update training solver call budget. Its completed different order A* mean was 126.6, with one search hitting the limit, compared with 52.5 and no limits for B at update 100. So more training did not consistently improve the final evaluation score. We should show the earlier checkpoint too, not only the final one.
+
+During larger board training, 4 of A's 9,600 episodes and 16 of B's 9,600 episodes had incomplete scoring and got zero reward under the existing rule. Every run finished all 100 updates. These are validation results from three training seeds, not a final untouched test set.
+
+For now, the result is that mirror averaging did not reliably improve transfer in either board setting. Next I would plot checkpoint performance and check whether the falling scores line up with more repeated or already solved puzzles. That would help us understand the learning behavior before changing the reward again.
+
+The larger runs, checkpoints and scores are in results/larger_paired. The original 7x7 length comparison is in results/length_matched. The larger one is in results/larger_paired/length_matched.
+
+To repeat in a fresh folder:
+python run_larger_boards.py --out results/larger_repeat

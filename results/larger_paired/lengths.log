@@ -1,0 +1,17 @@
+Same solution length comparison
+
+A uses the original reward. B uses the mirror average.
+We compare positive solution lengths with at least five samples from each model within a seed.
+Each length gets weight min(A count, B count). Both models get the same weights.
+These are weighted means on shared lengths, not medians or results for all generated puzzles.
+Only puzzles solved by all three evaluation solvers enter this comparison.
+
+Seed | A BFS | B BFS | B change | A samples kept | B samples kept
+0 | 278.6 | 323.9 | +16.3% | 406/512 | 379/512
+1 | 645.1 | 344.0 | -46.7% | 385/512 | 386/512
+2 | 444.3 | 726.7 | +63.5% | 361/512 | 364/512
+
+The JSON also checks matching layout and length, and counting each puzzle configuration once.
+Layout matching uses at least two samples per model per group and can keep much less data.
+This is a diagnostic analysis. Conditioning on solution length after training does not prove a causal benefit.
+Keep the original overall comparison too. No significance test is claimed.

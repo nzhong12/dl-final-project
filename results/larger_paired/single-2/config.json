@@ -1,0 +1,17 @@
+{
+  "setting": "single",
+  "out": "/Users/nzhong/Documents/ChatGPT/dl-final-project-next/results/larger_paired/single-2",
+  "updates": 100,
+  "episodes": 32,
+  "steps": 60,
+  "epochs": 4,
+  "minibatch": 256,
+  "seed": 2,
+  "layout_seed": 7,
+  "layouts": 32,
+  "size": 8,
+  "boxes": 3,
+  "walls": 6,
+  "max_expansions": 10000,
+  "device": "cpu"
+}

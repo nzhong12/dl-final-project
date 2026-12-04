@@ -1,0 +1,366 @@
+{
+  "length": {
+    "min_count": 5,
+    "match_layout": false,
+    "unique_only": false,
+    "seeds": {
+      "0": {
+        "strata": 16,
+        "overlap_weight": 360,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 385,
+        "retained_b": 429,
+        "solvers": {
+          "alternate_astar": {
+            "a": 36.1134182248012,
+            "b": 38.08763315115209,
+            "b_minus_a": 1.9742149263508892,
+            "b_percent_change": 5.466707455000974
+          },
+          "fifo_astar": {
+            "a": 50.07198151730067,
+            "b": 51.797155433800974,
+            "b_minus_a": 1.725173916500303,
+            "b_percent_change": 3.445387748244455
+          },
+          "bfs": {
+            "a": 132.48512465076297,
+            "b": 140.52270572308524,
+            "b_minus_a": 8.037581072322268,
+            "b_percent_change": 6.0667800204058375
+          }
+        }
+      },
+      "1": {
+        "strata": 12,
+        "overlap_weight": 301,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 380,
+        "retained_b": 413,
+        "solvers": {
+          "alternate_astar": {
+            "a": 23.204390593446682,
+            "b": 20.52053341430135,
+            "b_minus_a": -2.683857179145331,
+            "b_percent_change": -11.566161017403742
+          },
+          "fifo_astar": {
+            "a": 32.96880054347321,
+            "b": 28.762719593617668,
+            "b_minus_a": -4.20608094985554,
+            "b_percent_change": -12.757761521561372
+          },
+          "bfs": {
+            "a": 100.03884344435448,
+            "b": 79.90949291101444,
+            "b_minus_a": -20.129350533340045,
+            "b_percent_change": -20.121534636230354
+          }
+        }
+      },
+      "2": {
+        "strata": 13,
+        "overlap_weight": 322,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 417,
+        "retained_b": 369,
+        "solvers": {
+          "alternate_astar": {
+            "a": 26.222106219881358,
+            "b": 25.731490222166602,
+            "b_minus_a": -0.4906159977147553,
+            "b_percent_change": -1.8710014885942816
+          },
+          "fifo_astar": {
+            "a": 38.140712412677,
+            "b": 36.25021750108131,
+            "b_minus_a": -1.8904949115956882,
+            "b_percent_change": -4.956632406707051
+          },
+          "bfs": {
+            "a": 118.18164090084449,
+            "b": 103.99544902067979,
+            "b_minus_a": -14.1861918801647,
+            "b_percent_change": -12.003718828093657
+          }
+        }
+      }
+    }
+  },
+  "layout_length": {
+    "min_count": 2,
+    "match_layout": true,
+    "unique_only": false,
+    "seeds": {
+      "0": {
+        "strata": 43,
+        "overlap_weight": 191,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 254,
+        "retained_b": 233,
+        "solvers": {
+          "alternate_astar": {
+            "a": 29.10945505919328,
+            "b": 30.27394891321593,
+            "b_minus_a": 1.1644938540226484,
+            "b_percent_change": 4.00039729927848
+          },
+          "fifo_astar": {
+            "a": 39.93289212242092,
+            "b": 41.53075519593845,
+            "b_minus_a": 1.59786307351753,
+            "b_percent_change": 4.001370771290524
+          },
+          "bfs": {
+            "a": 107.16944010033016,
+            "b": 112.4842746840129,
+            "b_minus_a": 5.314834583682739,
+            "b_percent_change": 4.959281842572927
+          }
+        }
+      },
+      "1": {
+        "strata": 31,
+        "overlap_weight": 145,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 176,
+        "retained_b": 197,
+        "solvers": {
+          "alternate_astar": {
+            "a": 22.780919540229885,
+            "b": 21.570114942528736,
+            "b_minus_a": -1.2108045977011486,
+            "b_percent_change": -5.31499439942682
+          },
+          "fifo_astar": {
+            "a": 31.829885057471262,
+            "b": 30.41302681992337,
+            "b_minus_a": -1.416858237547892,
+            "b_percent_change": -4.4513457556935805
+          },
+          "bfs": {
+            "a": 98.01586206896552,
+            "b": 83.48850574712644,
+            "b_minus_a": -14.527356321839079,
+            "b_percent_change": -14.821434016075274
+          }
+        }
+      },
+      "2": {
+        "strata": 37,
+        "overlap_weight": 189,
+        "total_a": 512,
+        "total_b": 512,
+        "retained_a": 245,
+        "retained_b": 243,
+        "solvers": {
+          "alternate_astar": {
+            "a": 24.869488536155202,
+            "b": 26.767783656672545,
+            "b_minus_a": 1.8982951205173428,
+            "b_percent_change": 7.633028390421481
+          },
+          "fifo_astar": {
+            "a": 36.85511463844797,
+            "b": 39.07325102880659,
+            "b_minus_a": 2.218136390358616,
+            "b_percent_change": 6.0185307035909075
+          },
+          "bfs": {
+            "a": 129.03721340388006,
+            "b": 118.52710170487947,
+            "b_minus_a": -10.51011169900059,
+            "b_percent_change": -8.145023766209569
+          }
+        }
+      }
+    }
+  },
+  "unique_length": {
+    "min_count": 5,
+    "match_layout": false,
+    "unique_only": true,
+    "seeds": {
+      "0": {
+        "strata": 14,
+        "overlap_weight": 146,
+        "total_a": 208,
+        "total_b": 253,
+        "retained_a": 150,
+        "retained_b": 204,
+        "solvers": {
+          "alternate_astar": {
+            "a": 48.4376630789302,
+            "b": 47.29945060947224,
+            "b_minus_a": -1.1382124694579616,
+            "b_percent_change": -2.349850090007899
+          },
+          "fifo_astar": {
+            "a": 66.7898320287019,
+            "b": 64.99448632657898,
+            "b_minus_a": -1.7953457021229156,
+            "b_percent_change": -2.6880524289257024
+          },
+          "bfs": {
+            "a": 176.81135844748857,
+            "b": 185.07869284044483,
+            "b_minus_a": 8.267334392956258,
+            "b_percent_change": 4.675793719107468
+          }
+        }
+      },
+      "1": {
+        "strata": 10,
+        "overlap_weight": 120,
+        "total_a": 264,
+        "total_b": 181,
+        "retained_a": 147,
+        "retained_b": 130,
+        "solvers": {
+          "alternate_astar": {
+            "a": 23.685065762697338,
+            "b": 19.798762131115073,
+            "b_minus_a": -3.8863036315822654,
+            "b_percent_change": -16.408245054159732
+          },
+          "fifo_astar": {
+            "a": 34.160782565387834,
+            "b": 27.46181669637552,
+            "b_minus_a": -6.698965869012312,
+            "b_percent_change": -19.61010657817832
+          },
+          "bfs": {
+            "a": 107.19585475440739,
+            "b": 74.63224153297683,
+            "b_minus_a": -32.56361322143056,
+            "b_percent_change": -30.377679525048695
+          }
+        }
+      },
+      "2": {
+        "strata": 11,
+        "overlap_weight": 96,
+        "total_a": 225,
+        "total_b": 147,
+        "retained_a": 145,
+        "retained_b": 101,
+        "solvers": {
+          "alternate_astar": {
+            "a": 26.594924091431448,
+            "b": 28.651175213675216,
+            "b_minus_a": 2.0562511222437685,
+            "b_percent_change": 7.731742776082107
+          },
+          "fifo_astar": {
+            "a": 38.50982980799157,
+            "b": 40.855502136752136,
+            "b_minus_a": 2.345672328760564,
+            "b_percent_change": 6.091100221569379
+          },
+          "bfs": {
+            "a": 122.62894117048529,
+            "b": 120.83680555555556,
+            "b_minus_a": -1.7921356149297338,
+            "b_percent_change": -1.4614295759417972
+          }
+        }
+      }
+    }
+  },
+  "unique_layout_length": {
+    "min_count": 2,
+    "match_layout": true,
+    "unique_only": true,
+    "seeds": {
+      "0": {
+        "strata": 17,
+        "overlap_weight": 40,
+        "total_a": 208,
+        "total_b": 253,
+        "retained_a": 42,
+        "retained_b": 46,
+        "solvers": {
+          "alternate_astar": {
+            "a": 58.30625,
+            "b": 59.40416666666666,
+            "b_minus_a": 1.0979166666666629,
+            "b_percent_change": 1.8830171150891362
+          },
+          "fifo_astar": {
+            "a": 80.49375,
+            "b": 81.91458333333334,
+            "b_minus_a": 1.4208333333333343,
+            "b_percent_change": 1.7651473975722753
+          },
+          "bfs": {
+            "a": 225.62291666666664,
+            "b": 234.04375,
+            "b_minus_a": 8.420833333333348,
+            "b_percent_change": 3.7322597623246745
+          }
+        }
+      },
+      "1": {
+        "strata": 10,
+        "overlap_weight": 21,
+        "total_a": 264,
+        "total_b": 181,
+        "retained_a": 25,
+        "retained_b": 21,
+        "solvers": {
+          "alternate_astar": {
+            "a": 29.65079365079365,
+            "b": 27.476190476190474,
+            "b_minus_a": -2.174603174603174,
+            "b_percent_change": -7.334047109207709
+          },
+          "fifo_astar": {
+            "a": 43.52777777777778,
+            "b": 39.666666666666664,
+            "b_minus_a": -3.8611111111111143,
+            "b_percent_change": -8.870453095086162
+          },
+          "bfs": {
+            "a": 142.12698412698413,
+            "b": 126.9047619047619,
+            "b_minus_a": -15.222222222222229,
+            "b_percent_change": -10.71029707393344
+          }
+        }
+      },
+      "2": {
+        "strata": 5,
+        "overlap_weight": 11,
+        "total_a": 225,
+        "total_b": 147,
+        "retained_a": 14,
+        "retained_b": 12,
+        "solvers": {
+          "alternate_astar": {
+            "a": 85.45454545454545,
+            "b": 113.63636363636364,
+            "b_minus_a": 28.181818181818187,
+            "b_percent_change": 32.97872340425532
+          },
+          "fifo_astar": {
+            "a": 131.39393939393938,
+            "b": 169.95454545454547,
+            "b_minus_a": 38.56060606060609,
+            "b_percent_change": 29.347324723247258
+          },
+          "bfs": {
+            "a": 588.6515151515151,
+            "b": 610.25,
+            "b_minus_a": 21.598484848484873,
+            "b_percent_change": 3.669146225322395
+          }
+        }
+      }
+    }
+  }
+}
