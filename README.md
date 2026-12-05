@@ -136,3 +136,181 @@ All 30 runs were trained on one Linux CPU, about 40 seconds each. Runs trained o
 ```sh
 python summarize_ablation.py results/ablation results/ablation/report
 ```
+
+### Controlled mirror stress test
+
+The original solver barely reacts to mirrors. We added a separate experiment
+where A* prefers player positions farther left when two states have the same
+f = g + h priority. The default solver is unchanged. This optional tie rule still
+finds shortest solutions; it just makes presentation matter more to search effort.
+
+We freeze a collection of randomly reverse-generated puzzles and train a small
+CNN to choose whether to emit each puzzle as-is or mirrored. This isolates the
+orientation decision. It does **not** retrain the full reverse-move generator.
+The network follows the existing two-convolution encoder style, with a two-action
+head. One-step PPO uses the exact pair mean as its baseline instead of a value
+head. Both A and B start at a 50/50 choice and use the same corpus and updates.
+
+A receives the chosen orientation's count. B receives the pair average, so there
+is no reward advantage to flipping. B stays at 50/50 in this implementation.
+That is a mathematical control, not evidence that B generates better puzzles.
+Both counts are cached for both conditions; there is no solver-call saving claim.
+
+We ran three seeds for each condition, for 150 updates. These are gains over a
+random orientation on the same completed validation pairs:
+
+| Run | Validation pairs | Oracle gain, stress grader | A learned gain, stress grader | A gain, original grader |
+| --- | ---: | ---: | ---: | ---: |
+| First run: 32 layouts per split | 1,024 | 6.04% | 0.01% | 0.08% |
+| Broader run: 128 layouts per split | 4,096 | 6.15% | 1.80% | 0.05% |
+
+All scored searches finished. Trivial puzzles stay included. The broader run's
+three learned gains are 1.84%, 1.80%, and 1.77%. Its original-solver oracle gain
+is only 0.87%. A's training gain is about 2.91% in both runs; B's gain is zero.
+The broader run was exploratory, prompted by the first run's failure to transfer.
+It changes both corpus seed and layout count, so this is not a clean ablation of
+layout count. Both runs and all seeds are retained; final test layouts are unused.
+
+The result is modest but useful: the CNN can learn a scoring shortcut in the
+constructed setting. Most of its gain disappears with the original grader.
+The first run also shows that learning the shortcut on training puzzles does not
+guarantee transfer to new layouts. None of this proves improved puzzle quality
+or changes the original full-generator results.
+
+![Available mirror shortcut](figures/mirror_stress_broad/01_available_shortcut.png)
+![Training and validation gains](figures/mirror_stress_broad/02_learned_shortcut.png)
+![The same puzzle in two orientations](figures/mirror_stress_broad/03_same_puzzle.png)
+
+The example shows the largest validation gap, not a typical puzzle. All figures
+also have PDF copies. Plain-language findings and per-seed numbers are in
+[figures/mirror_stress_broad/findings.txt](figures/mirror_stress_broad/findings.txt).
+The [first run's figures](figures/mirror_stress) remain available for comparison.
+Configs, exact boards, all solver results, curves, predictions and weights live
+in `results/mirror_stress` and `results/mirror_stress_broad`.
+
+To reproduce with Python 3.12 in a virtual environment:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python mirror_stress.py --out results/mirror_repeat
+python plot_mirror_stress.py results/mirror_repeat --out figures/mirror_repeat
+python mirror_stress.py --out results/mirror_broad_repeat --layouts 128 --replicates 32 --layout-seed 20261206
+python plot_mirror_stress.py results/mirror_broad_repeat --out figures/mirror_broad_repeat
+```
+
+Use new output folders. Scores in the plots are exact expectations under each
+policy's action probabilities, so they do not add evaluation sampling noise.
+Thin lines show individual seeds, not confidence intervals. Search-capped pairs
+would be excluded jointly and reported in coverage; they never become exact
+effort scores. Layout splits group rotated and mirrored wall patterns together.
+
+### Full generator trained against greedy search
+
+This is the direct A-versus-B experiment with a more mirror-sensitive grader.
+We trained the existing CNN + PPO reverse-move generator from scratch on 7x7
+boards, using greedy best-first search for rewards. Greedy prioritizes the
+box-to-goal distance estimate, uses insertion order for equal estimates, and
+keeps the first discovered route to each state. It does not use the earlier
+left-preferring tie rule or an orientation-choice network. A* remains the default.
+
+Both runs use seed 0, identical starting weights and train/validation layouts,
+100 updates, 32 episodes per update, and 60 reverse moves. A receives the emitted
+puzzle's greedy count; B receives the average of the puzzle and its mirror.
+An unfinished required solve gets zero reward. Greedy's returned solutions are
+legal but need not be shortest, so A* and BFS supply the optimal-length metric.
+
+Before training, 512 random validation puzzles showed an oracle orientation gain
+of **4.67% for greedy versus 1.62% for A***. This is the gain from evaluating both
+orientations and choosing the higher count, relative to a fair random choice.
+The average per-puzzle relative mirror gap was 10.71% for greedy on nontrivial
+pairs; that is a different statistic. We did not reproduce or assume a previously
+reported 6% value.
+
+Final results on 512 validation samples per model:
+
+| Metric | Random | A, update 100 | B, update 100 | B, update 50 |
+| --- | ---: | ---: | ---: | ---: |
+| Mean of both greedy orientations | 11.09 | 29.41 | 20.49 | 18.06 |
+| Different-order greedy | 10.47 | 26.97 | 19.27 | 18.27 |
+| Original A* | 22.57 | 64.00 | 45.02 | 46.48 |
+| BFS | 72.93 | 202.09 | 165.16 | 154.47 |
+| Shortest solution, moves | 5.00 | 6.93 | 6.92 | 6.78 |
+| Unique puzzles, counting mirrors once | 411 | 293 | 252 | 299 |
+| Already solved | 15.4% | 12.9% | 7.2% | 8.0% |
+| Training reward calls | — | 3,200 | 6,400 | 3,200 |
+
+All searches completed. A100/B100 match episode counts; A100/B50 match scoring
+calls but have different training update counts. Actual training times and solver
+costs are saved too. We evaluated every planned checkpoint, including update 0;
+we did not choose the final checkpoint based on which method won.
+
+In this pilot, B did not improve transfer effort, though it produced fewer
+already-solved boards. A's final emitted greedy count was 32.05 versus a mirror
+average of 29.41, a 2.64-state orientation bonus. Almost all that bonus comes from
+one validation layout (its contribution is 2.68 states, offset elsewhere).
+The largest observed pair was **938 versus 29 expansions**, with the same
+15-move optimal solution length. That example establishes a real orientation
+effect, but it is an extreme example and does not establish broad exploitation.
+One seed is insufficient for a general claim that either reward is better.
+
+![Full generator learning and transfer](figures/greedy_7x7/02_learning_and_transfer.png)
+![A real greedy mirror gap](figures/greedy_7x7/04_real_mirror_example.png)
+
+Five PNG/PDF figures cover the baseline mirror effect, learning and transfer,
+puzzle quality, an actual board pair, and the orientation bonus. See
+[the plain findings](figures/greedy_7x7/findings.txt) and
+[raw results and checkpoints](results/greedy_7x7). Final test layouts are unused.
+
+```sh
+python run_greedy.py --out results/greedy_repeat
+python plot_greedy.py results/greedy_repeat --out figures/greedy_repeat
+```
+
+For a standalone training run, add `--grader greedy` to `train.py`. Use the greedy
+experiment evaluator rather than the older A*-specific evaluation scripts, which
+now reject a greedy training config instead of silently labeling its reward A*.
+
+### Greedy follow-up: three training seeds
+
+We repeated the same full-generator experiment with seeds 1 and 2. The layout
+seed, architecture, training budget, reward rules and final update remained
+fixed. This gives six models and 19,200 training episodes across seeds 0, 1 and 2.
+
+| Final validation metric, mean across seeds | A | B |
+| --- | ---: | ---: |
+| Greedy effort averaged across both orientations | 24.40 | 20.96 |
+| Different-order greedy | 23.15 | 20.02 |
+| Original A* | 52.55 | 44.61 |
+| BFS | 176.17 | 157.40 |
+| Shortest solution, moves | 6.88 | 6.96 |
+| Unique puzzles per 512 samples | 281.67 | 265.33 |
+| Already solved | 8.8% | 6.1% |
+
+B scores higher on the four effort metrics in one of three seeds; A scores
+higher in the other two. At matched reward calls (A100 versus B50), mean BFS
+effort is 176.17 versus 147.19. All final greedy pairs, A* searches and BFS
+searches complete. The results do not show a consistent transfer advantage for
+mirror averaging, though B produces fewer trivial outputs. Similar mean solution
+lengths are useful context, but are not the same as a length-matched analysis.
+
+This strengthens the original pilot without turning it into proof. Three seeds
+share the same wall-layout splits. The curves show run-to-run variation, not
+confidence intervals. We have not evaluated the reserved test layouts.
+
+![Greedy experiment across three seeds](figures/greedy_three_seeds/learning_curves.png)
+
+[Combined findings](figures/greedy_three_seeds/findings.txt),
+[per-seed final scores](figures/greedy_three_seeds/final_scores.csv),
+[seed 1 results](results/greedy_7x7_seed1), and
+[seed 2 results](results/greedy_7x7_seed2) are saved with the original seed 0 run.
+
+```sh
+python run_greedy.py --out results/greedy_seed1_repeat --seed 1
+python run_greedy.py --out results/greedy_seed2_repeat --seed 2
+python summarize_greedy_seeds.py results/greedy_7x7 results/greedy_7x7_seed1 results/greedy_7x7_seed2 --out figures/greedy_three_seeds
+```
+
+The experimental material is ready to use in the presentation. Final slides,
+the PDF report/reflection, and a frozen final evaluation on untouched layouts
+remain to be finished before treating the whole project as submission-ready.

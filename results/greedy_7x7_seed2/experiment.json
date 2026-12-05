@@ -1,0 +1,16 @@
+{
+  "seed": 2,
+  "layout_seed": 20261207,
+  "layouts": 32,
+  "size": 7,
+  "boxes": 2,
+  "walls": 4,
+  "steps": 60,
+  "max_expansions": 10000,
+  "replicates": 16,
+  "updates": 100,
+  "episodes": 32,
+  "epochs": 4,
+  "minibatch": 256,
+  "grader": "greedy"
+}

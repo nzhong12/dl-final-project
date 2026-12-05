@@ -1,0 +1,136 @@
+{
+  "config": {
+    "out": "results/mirror_stress",
+    "layouts": 32,
+    "replicates": 32,
+    "layout_seed": 20261205,
+    "size": 7,
+    "boxes": 2,
+    "walls": 4,
+    "steps": 100,
+    "max_expansions": 10000,
+    "updates": 150,
+    "batch_size": 128,
+    "epochs": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "torch_version": "2.15.0",
+    "kind": "orientation-only controlled positive control; validation results"
+  },
+  "seconds": 18.696047916077077,
+  "solver_calls": 8192,
+  "solver_seconds": 1.5138179287314415,
+  "coverage": {
+    "train": {
+      "sampled": 1024,
+      "complete_pairs": 1024,
+      "already_solved": 99
+    },
+    "valid": {
+      "sampled": 1024,
+      "complete_pairs": 1024,
+      "already_solved": 101
+    }
+  },
+  "final_validation": [
+    {
+      "seed": 0,
+      "setting": "single",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.31700897216797,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": 0.033315785229206085,
+      "original_emitted": 44.39344787597656,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.036999404430389404,
+      "reward": 54.31700897216797,
+      "mirror_probability": 0.46724647283554077
+    },
+    {
+      "seed": 0,
+      "setting": "mirror",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.28369140625,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": 0.0,
+      "original_emitted": 44.3564453125,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.0,
+      "reward": 54.28369140625,
+      "mirror_probability": 0.5
+    },
+    {
+      "seed": 1,
+      "setting": "single",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.26510238647461,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": -0.018595188856124878,
+      "original_emitted": 44.3985595703125,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.04211629554629326,
+      "reward": 54.26510238647461,
+      "mirror_probability": 0.46831029653549194
+    },
+    {
+      "seed": 1,
+      "setting": "mirror",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.28369140625,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": 0.0,
+      "original_emitted": 44.3564453125,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.0,
+      "reward": 54.28369140625,
+      "mirror_probability": 0.5
+    },
+    {
+      "seed": 2,
+      "setting": "single",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.27956771850586,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": -0.004119537770748138,
+      "original_emitted": 44.39018630981445,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.0337415412068367,
+      "reward": 54.27956771850586,
+      "mirror_probability": 0.4852789640426636
+    },
+    {
+      "seed": 2,
+      "setting": "mirror",
+      "update": 150,
+      "split": "valid",
+      "stress_emitted": 54.28369140625,
+      "stress_average": 54.28369140625,
+      "stress_oracle": 57.564453125,
+      "stress_bonus": 0.0,
+      "original_emitted": 44.3564453125,
+      "original_average": 44.3564453125,
+      "original_oracle": 44.7373046875,
+      "original_bonus": 0.0,
+      "reward": 54.28369140625,
+      "mirror_probability": 0.5
+    }
+  ]
+}

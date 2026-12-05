@@ -52,7 +52,7 @@ class Batch:
 
 
 @torch.no_grad()
-def collect(model, starts, steps, setting, max_expansions):
+def collect(model, starts, steps, setting, max_expansions, method="astar"):
     """keep episode ids so early stops still get the right reward."""
     device = next(model.parameters()).device
     boards = list(starts)
@@ -76,7 +76,7 @@ def collect(model, starts, steps, setting, max_expansions):
             boards[i] = reverse_move(boards[i], REVERSE_ACTIONS[action])
         active = indices
 
-    grades = [grade(board, setting=setting, max_expansions=max_expansions) for board in boards]
+    grades = [grade(board, setting=setting, max_expansions=max_expansions, method=method) for board in boards]
     if not history:
         return None, grades
     states, masks, actions, log_probs, values, episode_ids = zip(*history)
@@ -109,6 +109,7 @@ def update(model, optimizer, batch, epochs, minibatch, entropy_coef=0.01):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--setting", choices=["single", "mirror"], required=True)
+    parser.add_argument("--grader", choices=["astar", "greedy"], default="astar")
     parser.add_argument("--out", type=Path, required=True, help="new directory for this run")
     parser.add_argument("--updates", type=int, default=50)
     parser.add_argument("--episodes", type=int, default=32, help="puzzles per PPO update")
@@ -146,10 +147,13 @@ def main():
     config = {**vars(args), "out": str(args.out)}
     (args.out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     (args.out / "layouts.json").write_text(json.dumps(pools, indent=2) + "\n")
+    torch.save({"model": model.state_dict(), "config": config, "update": 0},
+               args.out / "generator_0000.pt")
     with (args.out / "metrics.jsonl").open("w") as log:
         for step in range(1, args.updates + 1):
             starts = rng.choices(train_boards, k=args.episodes)
-            batch, grades = collect(model, starts, args.steps, args.setting, args.max_expansions)
+            batch, grades = collect(model, starts, args.steps, args.setting, args.max_expansions,
+                                    method=args.grader)
             entropy = None
             if batch is not None:
                 with torch.no_grad():  # how random the policy was on the moves it just made

@@ -43,6 +43,8 @@ def run(root, seed, updates=(1, 100), replicates=16, split="valid"):
             for step in updates:
                 saved = torch.load(run_dir / f"generator_{step:04d}.pt", map_location="cpu", weights_only=True)
                 cfg = saved["config"]
+                if cfg.get("grader", "astar") != "astar":
+                    raise ValueError("Use run_greedy.py for greedy-trained orientation evaluation")
                 assert (cfg["setting"], cfg["seed"], saved["update"]) == (setting, seed, step)
                 design = (pools, cfg["steps"], cfg["max_expansions"], cfg["size"])
                 if reference is None:

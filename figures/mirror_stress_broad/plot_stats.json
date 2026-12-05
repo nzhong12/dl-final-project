@@ -1,0 +1,45 @@
+{
+  "oracle_gain_percent": {
+    "original": 0.8724670205344065,
+    "stress": 6.147393754531816
+  },
+  "validation_coverage": {
+    "sampled": 4096,
+    "complete_pairs": 4096,
+    "already_solved": 410
+  },
+  "single": {
+    "stress_gain_percent": [
+      1.839186215665683,
+      1.8014094360416937,
+      1.7700186434404732
+    ],
+    "original_gain_percent": [
+      0.050314814354711544,
+      0.05675628218241763,
+      0.050150766292916246
+    ],
+    "training_gain_percent": [
+      2.8847042721634066,
+      2.9124116594912546,
+      2.9213893651855223
+    ]
+  },
+  "mirror": {
+    "stress_gain_percent": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "original_gain_percent": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "training_gain_percent": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
