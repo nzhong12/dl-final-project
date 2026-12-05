@@ -311,6 +311,33 @@ python run_greedy.py --out results/greedy_seed2_repeat --seed 2
 python summarize_greedy_seeds.py results/greedy_7x7 results/greedy_7x7_seed1 results/greedy_7x7_seed2 --out figures/greedy_three_seeds
 ```
 
-The experimental material is ready to use in the presentation. Final slides,
-the PDF report/reflection, and a frozen final evaluation on untouched layouts
-remain to be finished before treating the whole project as submission-ready.
+The experimental material is ready to use in the presentation. Final slides
+and the PDF report/reflection remain to be finished before treating the whole
+project as submission-ready.
+
+### Final test results
+
+We ran the frozen evaluation once on the test layouts. It uses the same scripts, checkpoints and settings as validation: A and B at update 100, B at update 50 (the same number of solver calls as A), and a random generator, with 16 samples on each of 32 layouts and three seeds. Intervals are 95% bootstrap intervals over layouts with the seeds held fixed. The 8×8 test layouts had never been used. The 7×7 test layouts were looked at once before, in the earlier test experiment with older models, so the 8×8 result is the cleaner check.
+
+| 7×7 test, mean expansions | Random | A, update 100 | B, update 100 | B, update 50 |
+| --- | ---: | ---: | ---: | ---: |
+| Alternate A* | 26.7 | 35.9 | 37.7 | 31.6 |
+| FIFO A* | 37.1 | 50.7 | 50.3 | 43.5 |
+| BFS | 97.1 | 143.1 | 123.6 | 114.8 |
+
+- **A learns something that transfers.** On unseen 7×7 layouts, A's puzzles need more search than random ones for every evaluation solver and in all three seeds: +9.2 alternate A* expansions [+1.8, +16.8], +46.0 BFS [+14.6, +79.5] and +13.6 FIFO A* [+3.1, +24.2]. The gains are about half their validation size.
+- **B does not beat A.** B minus A is +1.9 alternate A* [−12.8, +20.7], −19.5 BFS [−67.4, +36.4] and −0.3 FIFO A* [−19.8, +24.1]. On validation B looked clearly worse. On test the difference is not distinguishable from zero. Matching solver calls with B at update 50 does not change this. B is also not clearly better than random, and it hands back more already solved boards than A (283 vs 195 of 1,536).
+- **Orientation still barely matters.** A puzzle and its mirror differ by under one expansion on average, 3 to 5% of search effort, for both A and B, before and after training. A did not learn to exploit orientation, so averaging over mirrors had nothing to fix.
+- **8×8 is too noisy to call.** A minus random is +10.3 alternate A* [−15.2, +41.5] and B minus A is −14.6 [−45.0, +17.8]. Some BFS searches hit the 10,000 limit, so BFS comparisons are withheld.
+
+Evaluating the same checkpoints on two machines gave the same puzzles (2,047 of 2,048 validation rows matched), so the test and validation numbers are comparable. The raw scores are in results/paired/heldout-*.csv and results/larger_paired/heldout-*.csv, with summaries in summary-test.json and orientation-test-*.json. The scripts refuse to overwrite saved outputs, so repeat this in a copy of the results folder:
+
+```sh
+for root in results/paired results/larger_paired; do
+  for seed in 0 1 2; do
+    python evaluate_transfer.py "$root" --seed "$seed" --split test
+    python check_orientation.py "$root" --seed "$seed" --split test
+  done
+  python summarize_transfer.py "$root" --split test
+done
+```

@@ -1,0 +1,4 @@
+{"setting": "single", "update": 1, "count": 512, "complete_pairs": 512, "mean_signed_gap": -0.0625, "mean_absolute_gap": 0.91015625, "mean_relative_gap": 0.04085808997368049}
+{"setting": "single", "update": 100, "count": 512, "complete_pairs": 512, "mean_signed_gap": -0.294921875, "mean_absolute_gap": 0.986328125, "mean_relative_gap": 0.03858249558760378}
+{"setting": "mirror", "update": 1, "count": 512, "complete_pairs": 512, "mean_signed_gap": -0.05859375, "mean_absolute_gap": 0.90625, "mean_relative_gap": 0.040680533155498674}
+{"setting": "mirror", "update": 100, "count": 512, "complete_pairs": 512, "mean_signed_gap": -0.125, "mean_absolute_gap": 0.796875, "mean_relative_gap": 0.05912635626734118}

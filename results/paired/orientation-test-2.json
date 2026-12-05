@@ -1,0 +1,42 @@
+{
+  "split": "test",
+  "seed": 2,
+  "groups": [
+    {
+      "setting": "single",
+      "update": 1,
+      "count": 512,
+      "complete_pairs": 512,
+      "mean_signed_gap": 0.033203125,
+      "mean_absolute_gap": 0.572265625,
+      "mean_relative_gap": 0.05143867895371714
+    },
+    {
+      "setting": "single",
+      "update": 100,
+      "count": 512,
+      "complete_pairs": 512,
+      "mean_signed_gap": -0.099609375,
+      "mean_absolute_gap": 0.572265625,
+      "mean_relative_gap": 0.029635951286503526
+    },
+    {
+      "setting": "mirror",
+      "update": 1,
+      "count": 512,
+      "complete_pairs": 512,
+      "mean_signed_gap": 0.0390625,
+      "mean_absolute_gap": 0.58203125,
+      "mean_relative_gap": 0.05243390438618592
+    },
+    {
+      "setting": "mirror",
+      "update": 100,
+      "count": 512,
+      "complete_pairs": 512,
+      "mean_signed_gap": -0.064453125,
+      "mean_absolute_gap": 0.333984375,
+      "mean_relative_gap": 0.016654957227289557
+    }
+  ]
+}
