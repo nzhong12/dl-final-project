@@ -1,6 +1,7 @@
 """train a sokoban generator with a reward at the end of each rollout."""
 import argparse
 import json
+import math
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -77,7 +78,7 @@ def collect(model, starts, steps, setting, max_expansions):
     return batch, grades
 
 
-def update(model, optimizer, batch, epochs, minibatch):
+def update(model, optimizer, batch, epochs, minibatch, entropy_coef=0.01):
     advantages = batch.returns - batch.values
     advantages = (advantages - advantages.mean()) / advantages.std(unbiased=False).clamp_min(1e-8)
     for _ in range(epochs):
@@ -89,7 +90,7 @@ def update(model, optimizer, batch, epochs, minibatch):
             clipped = ratio.clamp(0.8, 1.2) * advantages[ids]
             policy_loss = -torch.minimum(gain, clipped).mean()
             value_loss = nn.functional.smooth_l1_loss(values, batch.returns[ids])
-            loss = policy_loss + 0.5 * value_loss - 0.01 * policy.entropy().mean()
+            loss = policy_loss + 0.5 * value_loss - entropy_coef * policy.entropy().mean()
             optimizer.zero_grad()
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 0.5)
@@ -105,6 +106,7 @@ def main():
     parser.add_argument("--steps", type=int, default=60)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--minibatch", type=int, default=256)
+    parser.add_argument("--entropy-coef", type=float, default=0.01, help="weight on the policy entropy bonus")
     parser.add_argument("--seed", type=int, default=0, help="policy and rollout seed")
     parser.add_argument("--layout-seed", type=int, default=7, help="matches pilot.py --seed")
     parser.add_argument("--layouts", type=int, default=8, help="layouts per split, as in pilot.py")
@@ -117,6 +119,8 @@ def main():
     if min(args.updates, args.episodes, args.steps, args.epochs, args.minibatch,
            args.layouts, args.max_expansions) < 1:
         parser.error("training counts and expansion budget must be positive")
+    if not math.isfinite(args.entropy_coef) or args.entropy_coef < 0:
+        parser.error("--entropy-coef must be finite and nonnegative")
     if args.out.exists():
         parser.error("--out must be a new directory")
 
@@ -137,7 +141,7 @@ def main():
             starts = rng.choices(train_boards, k=args.episodes)
             batch, grades = collect(model, starts, args.steps, args.setting, args.max_expansions)
             if batch is not None:
-                update(model, optimizer, batch, args.epochs, args.minibatch)
+                update(model, optimizer, batch, args.epochs, args.minibatch, args.entropy_coef)
             searches = [s for g in grades for s in g.searches]
             metrics = {"update": step, "puzzles": len(grades),
                        "moves": len(batch.actions) if batch is not None else 0,

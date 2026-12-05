@@ -118,3 +118,13 @@ Investigating the drops
 investigate_drops.py checks solution length, unique puzzle counts and already solved outputs across the saved checkpoints. It also compares BFS scores after removing trivial boards, removing repeats, and matching solution lengths between checkpoints. It uses the previously identified drop windows, not a fresh test set.
 
 Run `python investigate_drops.py --out results/drop_repeat` in a new output folder. The current plots, per seed numbers and short reflection are in results/drop_analysis. This is the separate part 2 follow-up to the learning curves.
+
+### Does more exploration preserve puzzle diversity?
+
+We trained nine 7×7 mirror-reward generators with three PPO entropy coefficients and three matched seeds. At update 100, increasing the coefficient from 0.01 to 0.03 changed the number of distinct puzzles per 512 draws by −44, −10 and +105 across the three seeds. The mean rose from 202 to 219, but only one seed improved.
+
+The [results and reproduction commands](results/entropy-study/report/results.md) include the training settings. To rebuild the table and [per-seed figure](results/entropy-study/report/entropy-by-seed.png) from the checked-in evaluation data, run:
+
+```sh
+python summarize_entropy.py results/entropy-study results/entropy-study/report
+```
