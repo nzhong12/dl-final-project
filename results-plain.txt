@@ -96,3 +96,9 @@ We expected mirror averaging to make the generator less dependent on the trainin
 The mirror score is also very close to the original score in this setup. That means we may be averaging two scores that mostly say the same thing. The negative result still tells us something: making a reward symmetric doesn't automatically improve the generator's behavior on new layouts or other solvers.
 
 For now, I would focus on explaining what changes during training. We already saved the solution lengths, repeated puzzle counts and already solved rates at each checkpoint. Comparing those with the score drops is the next useful step. A few actual puzzle examples would help make the explanation concrete. After that, add two more training seeds and choose a checkpoint rule using validation before running the final test. We shouldn't just pick whichever checkpoint makes B look best.
+
+Follow-up: investigating the drops
+
+B's score drops came with shorter solutions, fewer unique puzzles and more already solved boards. On 7x7 boards from update 80 to 100, length fell from 6.13 to 5.05 moves, unique puzzles per 512 samples from 248.7 to 193.7, and the already solved rate rose from 12.7% to 19.0%. On 8x8 boards from update 50 to 100, the same numbers were 7.43 to 5.68 moves, 294.3 to 213.0 unique puzzles, and 12.9% to 23.7% already solved.
+
+The decline remains after excluding trivial boards and repeated configurations. But matching solution length makes the smaller board decline much smaller and the larger board result mixed across seeds. A also becomes less varied without the same small board BFS decline. These are changes alongside the drops, not proof of one cause. Full checks, retained counts and a short reflection are in results/drop_analysis/findings.txt and summary.json.

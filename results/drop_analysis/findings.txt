@@ -1,0 +1,36 @@
+What changed when the scores dropped?
+
+This follows the learning curve commit. We used the same saved validation puzzles, with no new training. We checked the windows already discussed: updates 80 to 100 for 7x7 boards, and 50 to 100 for 8x8 boards. These were chosen after looking at the curves, so this is an exploratory check.
+
+1. B made shorter, less varied outputs during both drops.
+
+B metric | 7x7, update 80 to 100 | 8x8, update 50 to 100
+Shortest solution length | 6.13 to 5.05 moves | 7.43 to 5.68 moves
+Unique puzzles per 512 samples | 248.7 to 193.7 | 294.3 to 213.0
+Already solved boards | 12.7% to 19.0% | 12.9% to 23.7%
+
+These are means across three seeds, not counts pooled across seeds. Mirrored copies count as the same puzzle. Solution length includes zero move boards and excludes unknown lengths. One larger board sample had unknown length at update 50.
+
+So the score drops come with a change in what B generates. It repeats more configurations and more often gives us a board that is already solved. That is more informative than saying the final score got worse.
+
+2. Already solved boards aren't the whole explanation.
+
+After removing zero move boards, B's mean BFS effort still fell from 197.3 to 134.1 on 7x7 boards, and from 616.1 to 536.5 on 8x8 boards. If we also count each completed puzzle configuration once, the means fell from 263.0 to 195.8 and from 698.8 to 453.7. The decline isn't only extra zeros or repeated samples pulling down the average.
+
+BFS means only include completed searches. In the larger board comparison, 36 searches hit the limit before and 4 after, out of 1,536 each. That changes which puzzles enter the averages. We cannot treat these as exact averages over every generated puzzle.
+
+3. Solution length matters, but doesn't give us one simple answer.
+
+When we give the two checkpoints the same mix of positive solution lengths within each seed, B's BFS changes are -7.9%, -1.5%, and -7.7% on 7x7 boards. Those differences are much smaller than the original overall decline. On 8x8 boards, they are +1.6%, -17.6%, and +80.6%, so the decline is not consistent across seeds after matching length.
+
+Matching both layout and length gives -7.4%, +1.4%, and -2.2% on smaller boards, and -29.1%, +3.6%, and -2.9% on larger boards. These comparisons keep fewer samples. The retained counts are in summary.json. We compare completed searches with enough samples at shared lengths, so these checks do not explain a fixed percentage of the original drop or establish a cause.
+
+4. Repetition by itself doesn't mean learning failed.
+
+A is a useful comparison. On 7x7 boards over the same window, its unique count fell from 252.7 to 232.3 and its already solved rate rose from 10.6% to 15.5%. But its overall mean BFS score rose from 174.2 to 187.5. So fewer unique puzzles alone is not enough to explain a falling search score.
+
+Reflection
+
+The outputs became less varied for both models, but B also shifted toward shorter solutions and more trivial boards during the score drops. That gives us a concrete description of what went wrong. It doesn't tell us which PPO update or reward feature caused it, and it still isn't evidence that A learned a mirror trick.
+
+Next I would show a few puzzles from before and after these windows, then add two more training seeds to see how stable the pattern is. After that, choose a checkpoint rule using validation and evaluate it on untouched test layouts. I would keep the final checkpoint results too, so selecting an earlier model doesn't hide the deterioration.

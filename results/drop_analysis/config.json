@@ -1,0 +1,18 @@
+{
+  "small": "results/curves_7x7",
+  "large": "results/curves_8x8",
+  "small_window": [
+    80,
+    100
+  ],
+  "large_window": [
+    50,
+    100
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "note": "windows chosen from the previously reported curves; exploratory analysis"
+}

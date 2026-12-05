@@ -112,3 +112,9 @@ Use a fresh output folder when repeating an evaluation. Each folder contains raw
 The main learning-curves plot now puts reward and each EVAL on the same axes. A is the top row and B is the bottom row. Blue is training reward and dashed orange is EVAL. Each curve divides its three seed mean by its own update 1 mean, so 2 means twice its starting score. Compare the trends, not absolute counts or the size of the gap between lines. Update 1 is a noisy, already trained reference point.
 
 validation-transfer shows the reward rule and each EVAL on the same validation puzzles, using the same relative scaling. This separates changes across layouts from changes across solvers. learning-details keeps the original raw scores, individual seed lines and search limit panel. Every figure is saved as PNG and PDF. No training or scores changed for this plotting update.
+
+Investigating the drops
+
+investigate_drops.py checks solution length, unique puzzle counts and already solved outputs across the saved checkpoints. It also compares BFS scores after removing trivial boards, removing repeats, and matching solution lengths between checkpoints. It uses the previously identified drop windows, not a fresh test set.
+
+Run `python investigate_drops.py --out results/drop_repeat` in a new output folder. The current plots, per seed numbers and short reflection are in results/drop_analysis. This is the separate part 2 follow-up to the learning curves.

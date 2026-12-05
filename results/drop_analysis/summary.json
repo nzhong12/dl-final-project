@@ -1,0 +1,582 @@
+{
+  "7": {
+    "single": {
+      "before_update": 80,
+      "after_update": 100,
+      "seeds": {
+        "0": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 5.537109375,
+            "unique": 242,
+            "solved_start_pct": 13.671875,
+            "positive_count": 442,
+            "positive_bfs_completed": 442,
+            "positive_bfs_mean": 138.6764705882353,
+            "unique_positive_bfs_completed": 211,
+            "unique_positive_bfs_mean": 167.51184834123222
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 5.154296875,
+            "unique": 208,
+            "solved_start_pct": 23.6328125,
+            "positive_count": 391,
+            "positive_bfs_completed": 391,
+            "positive_bfs_mean": 153.7774936061381,
+            "unique_positive_bfs_completed": 162,
+            "unique_positive_bfs_mean": 230.4506172839506
+          }
+        },
+        "1": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.7578125,
+            "unique": 247,
+            "solved_start_pct": 10.7421875,
+            "positive_count": 457,
+            "positive_bfs_completed": 457,
+            "positive_bfs_mean": 232.85557986870896,
+            "unique_positive_bfs_completed": 217,
+            "unique_positive_bfs_mean": 310.4193548387097
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.58984375,
+            "unique": 264,
+            "solved_start_pct": 12.890625,
+            "positive_count": 446,
+            "positive_bfs_completed": 446,
+            "positive_bfs_mean": 252.21748878923768,
+            "unique_positive_bfs_completed": 228,
+            "unique_positive_bfs_mean": 351.54824561403507
+          }
+        },
+        "2": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.96875,
+            "unique": 269,
+            "solved_start_pct": 7.421875,
+            "positive_count": 474,
+            "positive_bfs_completed": 474,
+            "positive_bfs_mean": 210.63080168776372,
+            "unique_positive_bfs_completed": 249,
+            "unique_positive_bfs_mean": 269.8995983935743
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.697265625,
+            "unique": 225,
+            "solved_start_pct": 9.9609375,
+            "positive_count": 461,
+            "positive_bfs_completed": 461,
+            "positive_bfs_mean": 250.21041214750542,
+            "unique_positive_bfs_completed": 198,
+            "unique_positive_bfs_mean": 335.520202020202
+          }
+        }
+      },
+      "matched": {
+        "length": {
+          "0": {
+            "before": 133.96673409336714,
+            "after": 124.52822472589634,
+            "percent_change": -7.045412752163305,
+            "before_retained": 438,
+            "after_retained": 379,
+            "strata": 15
+          },
+          "1": {
+            "before": 212.37211511022872,
+            "after": 229.78102841525,
+            "percent_change": 8.197363055872685,
+            "before_retained": 453,
+            "after_retained": 441,
+            "strata": 16
+          },
+          "2": {
+            "before": 194.16922589875895,
+            "after": 202.49871123209005,
+            "percent_change": 4.289807148777602,
+            "before_retained": 461,
+            "after_retained": 442,
+            "strata": 16
+          }
+        },
+        "layout_length": {
+          "0": {
+            "before": 104.26789679686875,
+            "after": 91.4440150840852,
+            "percent_change": -12.298974187392131,
+            "before_retained": 263,
+            "after_retained": 257,
+            "strata": 45
+          },
+          "1": {
+            "before": 168.29255662178198,
+            "after": 168.61842723004693,
+            "percent_change": 0.19363340530698103,
+            "before_retained": 343,
+            "after_retained": 322,
+            "strata": 69
+          },
+          "2": {
+            "before": 180.99899737015122,
+            "after": 186.0941012691013,
+            "percent_change": 2.8149901231388386,
+            "before_retained": 276,
+            "after_retained": 308,
+            "strata": 52
+          }
+        }
+      }
+    },
+    "mirror": {
+      "before_update": 80,
+      "after_update": 100,
+      "seeds": {
+        "0": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.146484375,
+            "unique": 280,
+            "solved_start_pct": 12.5,
+            "positive_count": 448,
+            "positive_bfs_completed": 448,
+            "positive_bfs_mean": 193.50892857142858,
+            "unique_positive_bfs_completed": 248,
+            "unique_positive_bfs_mean": 246.6451612903226
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.12890625,
+            "unique": 253,
+            "solved_start_pct": 14.2578125,
+            "positive_count": 439,
+            "positive_bfs_completed": 439,
+            "positive_bfs_mean": 190.4100227790433,
+            "unique_positive_bfs_completed": 222,
+            "unique_positive_bfs_mean": 246.34234234234233
+          }
+        },
+        "1": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 5.595703125,
+            "unique": 240,
+            "solved_start_pct": 12.5,
+            "positive_count": 448,
+            "positive_bfs_completed": 448,
+            "positive_bfs_mean": 135.44642857142858,
+            "unique_positive_bfs_completed": 213,
+            "unique_positive_bfs_mean": 178.69953051643193
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 4.4296875,
+            "unique": 181,
+            "solved_start_pct": 16.9921875,
+            "positive_count": 425,
+            "positive_bfs_completed": 425,
+            "positive_bfs_mean": 76.54588235294118,
+            "unique_positive_bfs_completed": 144,
+            "unique_positive_bfs_mean": 107.82638888888889
+          }
+        },
+        "2": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.64453125,
+            "unique": 226,
+            "solved_start_pct": 13.0859375,
+            "positive_count": 445,
+            "positive_bfs_completed": 445,
+            "positive_bfs_mean": 262.99101123595506,
+            "unique_positive_bfs_completed": 204,
+            "unique_positive_bfs_mean": 363.6666666666667
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 4.59765625,
+            "unique": 147,
+            "solved_start_pct": 25.78125,
+            "positive_count": 380,
+            "positive_bfs_completed": 380,
+            "positive_bfs_mean": 135.3815789473684,
+            "unique_positive_bfs_completed": 117,
+            "unique_positive_bfs_mean": 233.35042735042734
+          }
+        }
+      },
+      "matched": {
+        "length": {
+          "0": {
+            "before": 164.9700183312928,
+            "after": 151.95641824646566,
+            "percent_change": -7.888463744177587,
+            "before_retained": 437,
+            "after_retained": 423,
+            "strata": 15
+          },
+          "1": {
+            "before": 71.66868656638209,
+            "after": 70.58853089059221,
+            "percent_change": -1.5071514876854986,
+            "before_retained": 419,
+            "after_retained": 413,
+            "strata": 12
+          },
+          "2": {
+            "before": 115.10587801642853,
+            "after": 106.22822367642134,
+            "percent_change": -7.712598603122711,
+            "before_retained": 403,
+            "after_retained": 369,
+            "strata": 13
+          }
+        },
+        "layout_length": {
+          "0": {
+            "before": 143.19322630168497,
+            "after": 132.53025746183644,
+            "percent_change": -7.446559530255559,
+            "before_retained": 307,
+            "after_retained": 311,
+            "strata": 63
+          },
+          "1": {
+            "before": 65.49309812994024,
+            "after": 66.43372175507803,
+            "percent_change": 1.4362179405096542,
+            "before_retained": 277,
+            "after_retained": 338,
+            "strata": 56
+          },
+          "2": {
+            "before": 134.06079519186312,
+            "after": 131.101024811219,
+            "percent_change": -2.2077822053854113,
+            "before_retained": 261,
+            "after_retained": 255,
+            "strata": 43
+          }
+        }
+      }
+    }
+  },
+  "8": {
+    "single": {
+      "before_update": 50,
+      "after_update": 100,
+      "seeds": {
+        "0": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 3,
+            "mean_length": 6.6953125,
+            "unique": 261,
+            "solved_start_pct": 13.8671875,
+            "positive_count": 441,
+            "positive_bfs_completed": 438,
+            "positive_bfs_mean": 478.8904109589041,
+            "unique_positive_bfs_completed": 222,
+            "unique_positive_bfs_mean": 647.1081081081081
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 6.86328125,
+            "unique": 182,
+            "solved_start_pct": 16.6015625,
+            "positive_count": 427,
+            "positive_bfs_completed": 427,
+            "positive_bfs_mean": 604.8313817330211,
+            "unique_positive_bfs_completed": 143,
+            "unique_positive_bfs_mean": 404.4825174825175
+          }
+        },
+        "1": {
+          "before": {
+            "count": 512,
+            "known_lengths": 511,
+            "bfs_incomplete": 17,
+            "mean_length": 7.634050880626223,
+            "unique": 251,
+            "solved_start_pct": 18.1640625,
+            "positive_count": 418,
+            "positive_bfs_completed": 402,
+            "positive_bfs_mean": 954.6169154228855,
+            "unique_positive_bfs_completed": 201,
+            "unique_positive_bfs_mean": 946.8457711442786
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 18,
+            "mean_length": 8.1640625,
+            "unique": 238,
+            "solved_start_pct": 12.109375,
+            "positive_count": 450,
+            "positive_bfs_completed": 432,
+            "positive_bfs_mean": 823.6273148148148,
+            "unique_positive_bfs_completed": 191,
+            "unique_positive_bfs_mean": 1028.3350785340315
+          }
+        },
+        "2": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 33,
+            "mean_length": 8.693359375,
+            "unique": 242,
+            "solved_start_pct": 6.640625,
+            "positive_count": 478,
+            "positive_bfs_completed": 445,
+            "positive_bfs_mean": 747.4449438202247,
+            "unique_positive_bfs_completed": 206,
+            "unique_positive_bfs_mean": 1007.2621359223301
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 2,
+            "mean_length": 5.935546875,
+            "unique": 181,
+            "solved_start_pct": 24.4140625,
+            "positive_count": 387,
+            "positive_bfs_completed": 385,
+            "positive_bfs_mean": 668.361038961039,
+            "unique_positive_bfs_completed": 143,
+            "unique_positive_bfs_mean": 600.4685314685315
+          }
+        }
+      },
+      "matched": {
+        "length": {
+          "0": {
+            "before": 330.11667198510395,
+            "after": 451.0305727804755,
+            "percent_change": 36.62762624749458,
+            "before_retained": 410,
+            "after_retained": 418,
+            "strata": 15
+          },
+          "1": {
+            "before": 939.974769708649,
+            "after": 712.4498039996141,
+            "percent_change": -24.205433277699317,
+            "before_retained": 381,
+            "after_retained": 394,
+            "strata": 17
+          },
+          "2": {
+            "before": 392.14876140994335,
+            "after": 531.0675188196326,
+            "percent_change": 35.425014963764426,
+            "before_retained": 392,
+            "after_retained": 376,
+            "strata": 16
+          }
+        },
+        "layout_length": {
+          "0": {
+            "before": 241.31094420973938,
+            "after": 210.24153757888698,
+            "percent_change": -12.875257992380117,
+            "before_retained": 226,
+            "after_retained": 238,
+            "strata": 39
+          },
+          "1": {
+            "before": 713.7852665338777,
+            "after": 793.2156574563983,
+            "percent_change": 11.128051340738999,
+            "before_retained": 211,
+            "after_retained": 221,
+            "strata": 37
+          },
+          "2": {
+            "before": 573.7303237025147,
+            "after": 473.79146156589974,
+            "percent_change": -17.419135438348277,
+            "before_retained": 234,
+            "after_retained": 246,
+            "strata": 43
+          }
+        }
+      }
+    },
+    "mirror": {
+      "before_update": 50,
+      "after_update": 100,
+      "seeds": {
+        "0": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 9,
+            "mean_length": 6.67578125,
+            "unique": 345,
+            "solved_start_pct": 15.625,
+            "positive_count": 432,
+            "positive_bfs_completed": 423,
+            "positive_bfs_mean": 516.5839243498818,
+            "unique_positive_bfs_completed": 281,
+            "unique_positive_bfs_mean": 623.8434163701068
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 3,
+            "mean_length": 5.39453125,
+            "unique": 214,
+            "solved_start_pct": 21.875,
+            "positive_count": 400,
+            "positive_bfs_completed": 397,
+            "positive_bfs_mean": 473.4080604534005,
+            "unique_positive_bfs_completed": 167,
+            "unique_positive_bfs_mean": 490.10179640718565
+          }
+        },
+        "1": {
+          "before": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 12,
+            "mean_length": 8.2734375,
+            "unique": 295,
+            "solved_start_pct": 12.3046875,
+            "positive_count": 449,
+            "positive_bfs_completed": 437,
+            "positive_bfs_mean": 765.116704805492,
+            "unique_positive_bfs_completed": 241,
+            "unique_positive_bfs_mean": 830.311203319502
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 1,
+            "mean_length": 6.09375,
+            "unique": 213,
+            "solved_start_pct": 23.4375,
+            "positive_count": 392,
+            "positive_bfs_completed": 391,
+            "positive_bfs_mean": 375.0485933503836,
+            "unique_positive_bfs_completed": 158,
+            "unique_positive_bfs_mean": 412.55696202531647
+          }
+        },
+        "2": {
+          "before": {
+            "count": 512,
+            "known_lengths": 511,
+            "bfs_incomplete": 15,
+            "mean_length": 7.354207436399217,
+            "unique": 243,
+            "solved_start_pct": 10.7421875,
+            "positive_count": 456,
+            "positive_bfs_completed": 442,
+            "positive_bfs_mean": 566.5904977375566,
+            "unique_positive_bfs_completed": 203,
+            "unique_positive_bfs_mean": 642.3743842364532
+          },
+          "after": {
+            "count": 512,
+            "known_lengths": 512,
+            "bfs_incomplete": 0,
+            "mean_length": 5.560546875,
+            "unique": 212,
+            "solved_start_pct": 25.78125,
+            "positive_count": 380,
+            "positive_bfs_completed": 380,
+            "positive_bfs_mean": 760.95,
+            "unique_positive_bfs_completed": 167,
+            "unique_positive_bfs_mean": 458.311377245509
+          }
+        }
+      },
+      "matched": {
+        "length": {
+          "0": {
+            "before": 196.82838049557517,
+            "after": 200.0533491805813,
+            "percent_change": 1.6384673170029007,
+            "before_retained": 372,
+            "after_retained": 368,
+            "strata": 13
+          },
+          "1": {
+            "before": 413.1093346830822,
+            "after": 340.56488943068865,
+            "percent_change": -17.56059211492913,
+            "before_retained": 403,
+            "after_retained": 386,
+            "strata": 16
+          },
+          "2": {
+            "before": 426.9167708703957,
+            "after": 771.1612203664272,
+            "percent_change": 80.63502607175346,
+            "before_retained": 423,
+            "after_retained": 374,
+            "strata": 16
+          }
+        },
+        "layout_length": {
+          "0": {
+            "before": 164.85240341419586,
+            "after": 116.80376667357798,
+            "percent_change": -29.14645813194149,
+            "before_retained": 127,
+            "after_retained": 158,
+            "strata": 31
+          },
+          "1": {
+            "before": 304.3308982683983,
+            "after": 315.2295954045954,
+            "percent_change": 3.5811996738448926,
+            "before_retained": 193,
+            "after_retained": 210,
+            "strata": 33
+          },
+          "2": {
+            "before": 777.6997642051989,
+            "after": 755.429037267081,
+            "percent_change": -2.8636664125619715,
+            "before_retained": 179,
+            "after_retained": 178,
+            "strata": 31
+          }
+        }
+      }
+    }
+  }
+}
