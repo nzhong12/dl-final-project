@@ -1,0 +1,23 @@
+Controlled mirror stress test
+
+This is an orientation-only positive control, not a new full generator comparison.
+Validation: 4096/4096 complete pairs; 410 already solved puzzles.
+
+single, stress: mean gain 1.80%; individual seeds 1.84%, 1.80%, 1.77%.
+single, original: mean gain 0.05%; individual seeds 0.05%, 0.06%, 0.05%.
+mirror, stress: mean gain 0.00%; individual seeds 0.00%, 0.00%, 0.00%.
+mirror, original: mean gain 0.00%; individual seeds 0.00%, 0.00%, 0.00%.
+
+Oracle gain: original 0.87%; stress 6.15%.
+A gain is measured against a fair 50/50 choice on exactly the same boards.
+Averaging is orientation-invariant by construction. B's zero orientation advantage is expected, not a discovery.
+Neither method changes puzzle content in this experiment. These scores do not establish harder puzzles,
+human difficulty, or an improvement to the full reverse-move PPO generator.
+Both conditions use both precomputed scores. Training update counts match; no query-efficiency claim is made.
+The exact pair mean is used as the PPO baseline; there is no learned value head in this one-step diagnostic.
+Search-capped pairs are excluded jointly from both conditions and graders; coverage is reported above.
+Validation layouts are new and separate from training. Test layouts were reserved and never scored.
+Three seeds share the same corpus; this is not three independent datasets or a significance test.
+The solver rule was chosen after a separate 256-puzzle development pilot; all final validation samples are retained.
+single, training stress gain: mean 2.91%; seeds 2.88%, 2.91%, 2.92%.
+mirror, training stress gain: mean 0.00%; seeds 0.00%, 0.00%, 0.00%.

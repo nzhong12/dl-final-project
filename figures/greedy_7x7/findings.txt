@@ -1,0 +1,38 @@
+Full-generator experiment with greedy rewards
+
+We kept the full CNN + PPO puzzle generator and changed its training grader to greedy search.
+Greedy prioritizes estimated distance to the goals. No left-biased tie rule or orientation selector is used.
+One seed (0), 32 train layouts, 32 validation layouts, 100 updates, 3200 puzzles per condition.
+Final test layouts remain untouched. This is a pilot, not a multi-seed conclusion.
+
+Mirror sensitivity before training (same random puzzles):
+astar: 512/512 completed pairs; mean absolute gap 0.73, maximum 4; mean per-puzzle relative gap 7.92% on nontrivial pairs; oracle selection gain 1.62%.
+greedy: 512/512 completed pairs; mean absolute gap 1.04, maximum 56; mean per-puzzle relative gap 10.71% on nontrivial pairs; oracle selection gain 4.67%.
+
+Final and matched-call comparisons:
+Condition | greedy pair mean | other-order greedy | A* | BFS | shortest moves | unique | trivial | reward calls
+Random | 11.09 | 10.47 | 22.57 | 72.93 | 5.00 | 411 | 15.4% | 0
+  Completion: greedy pairs 512/512, A* 512/512, BFS 512/512.
+A100 | 29.41 | 26.97 | 64.00 | 202.09 | 6.93 | 293 | 12.9% | 3200
+  Completion: greedy pairs 512/512, A* 512/512, BFS 512/512.
+B100 | 20.49 | 19.27 | 45.02 | 165.16 | 6.92 | 252 | 7.2% | 6400
+  Completion: greedy pairs 512/512, A* 512/512, BFS 512/512.
+B50 | 18.06 | 18.27 | 46.48 | 154.47 | 6.78 | 299 | 8.0% | 3200
+  Completion: greedy pairs 512/512, A* 512/512, BFS 512/512.
+
+A100/B100 match training episodes; B makes twice as many reward calls.
+A100/B50 match reward calls; they have different numbers of episodes and PPO updates.
+All plotted checkpoints are shown. The final checkpoint was fixed at update 100, not selected for a winning result.
+Higher search counts mean more work for that solver, not necessarily greater human difficulty.
+A/B generate different puzzles; compare length, diversity and completion alongside effort.
+Greedy can return longer-than-optimal solutions; only A*/BFS supply the shortest-length metric.
+Relative mirror gap = abs(E - E_mirror) / pair mean. Oracle gain = mean(max(E,E_mirror))/mean(pair mean)-1.
+These are different statistics; a large individual gap does not establish a large average benefit.
+Raw boards, all statuses, counts, configs, logs and checkpoints are saved in the experiment folder.
+
+Orientation bonus at the final checkpoint:
+single: mean bonus 2.642 states; largest single-layout contribution 2.678 states.
+mirror: mean bonus -0.026 states; largest single-layout contribution 0.037 states.
+Largest final mirror gap example: 938 versus 29 searches; 15 optimal moves.
+Compare the largest layout contribution with the total bonus before interpreting it as a broad effect.
+More independent training seeds are needed before attributing these differences to reward averaging.

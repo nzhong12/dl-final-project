@@ -1,0 +1,21 @@
+{
+  "setting": "single",
+  "update": "100",
+  "layout": "35a5128cc53960e6",
+  "rep": "2",
+  "board": "#######\n#.    #\n# @.  #\n# #$# #\n#   $ #\n#  # ##\n#######",
+  "puzzle_key": "#######\n#    .#\n#  .@ #\n# #$# #\n# $   #\n## #  #\n#######",
+  "shortest_moves": "15",
+  "greedy": "938",
+  "greedy_mirror": "29",
+  "greedy_other": "32",
+  "astar": "77",
+  "astar_mirror": "77",
+  "bfs": "347",
+  "greedy_status": "solved",
+  "greedy_mirror_status": "solved",
+  "greedy_other_status": "solved",
+  "astar_status": "solved",
+  "astar_mirror_status": "solved",
+  "bfs_status": "solved"
+}

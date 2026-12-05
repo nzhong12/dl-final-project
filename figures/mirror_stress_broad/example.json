@@ -1,0 +1,41 @@
+{
+  "selection": "largest absolute validation mirror gap",
+  "puzzle": {
+    "split": "valid",
+    "layout": "aeee84e67906f8c1",
+    "rep": 1,
+    "board": "#######\n#     #\n#  @ .#\n# *  ##\n# $   #\n##  ###\n#######",
+    "already_solved": false,
+    "shortest_moves": 15,
+    "searches": {
+      "stress_0": {
+        "status": "solved",
+        "expanded": 821,
+        "generated": 1205,
+        "solution": "LLDRRDDLURRULUR",
+        "seconds": 0.0030764583498239517
+      },
+      "stress_1": {
+        "status": "solved",
+        "expanded": 681,
+        "generated": 1019,
+        "solution": "RRDLLDDRULLURUL",
+        "seconds": 0.0025628330186009407
+      },
+      "original_0": {
+        "status": "solved",
+        "expanded": 573,
+        "generated": 870,
+        "solution": "LLDRRDDLURRULUR",
+        "seconds": 0.002095624804496765
+      },
+      "original_1": {
+        "status": "solved",
+        "expanded": 573,
+        "generated": 870,
+        "solution": "RRDLLDDRULLURUL",
+        "seconds": 0.002093666233122349
+      }
+    }
+  }
+}

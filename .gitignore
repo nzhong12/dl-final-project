@@ -2,5 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-results/
+results/*
+!results/mirror_stress/
+!results/mirror_stress_broad/
+!results/greedy_7x7/
 checkpoints/

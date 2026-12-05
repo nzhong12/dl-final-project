@@ -72,6 +72,8 @@ def main():
         pools = json.loads((run / "layouts.json").read_text())
         ckpt = torch.load(run / f"generator_{update:04d}.pt", map_location="cpu", weights_only=True)
         cfg = ckpt["config"]
+        if cfg.get("grader", "astar") != "astar":
+            raise ValueError("Use run_greedy.py for greedy-trained checkpoint evaluation")
         assert (cfg["setting"], cfg["seed"], ckpt["update"]) == (setting, args.seed, update)
         design = (pools, cfg["steps"], cfg["max_expansions"], cfg["size"])
         if reference is None:
