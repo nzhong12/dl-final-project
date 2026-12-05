@@ -1,5 +1,16 @@
 ***Reward overfitting in Sokoban***
 
+Qualitative puzzle pictures are available as [a four-board overview](figures/puzzle_examples/overview.png),
+[random versus trained](figures/puzzle_examples/random_vs_trained.png), and
+[entropy 0.01 versus 0.1](figures/puzzle_examples/entropy_comparison.png), with PDF copies in the same folder.
+These are real saved evaluation boards, matched by room and sampling draw within
+each comparison. Source rows, selection rules and verified scores are recorded
+in [examples.json](figures/puzzle_examples/examples.json). The pictures illustrate
+how outputs differ; use the aggregate results to compare performance or diversity.
+Run `python puzzle_pictures.py` to reproduce them. The reward-flow diagram can be
+redrawn from its unchanged examples with
+`python plot_transfer.py results/paired figures/reward-flow.png --saved-example`.
+
 We want to study whether an RL model learns what we actually want, or just learns what gets a high score. In this project, the model makes Sokoban puzzles and a solver scores them. The question is whether the model makes puzzles that are truly HARDER to solve across different solvers, or mostly learns to simply overfit to and slow down the solver used for training!
 
 Our main question is whether averaging rewards across a puzzle and its mirror helps a generator make puzzles whose search difficulty carries over to other solvers. By difficulty, we mean positions explored while searching for a solution, not difficulty for a human player.

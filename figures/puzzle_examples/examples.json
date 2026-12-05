@@ -1,0 +1,135 @@
+{
+  "seed": 0,
+  "pairs": [
+    {
+      "room": "f9245bdba43deb57",
+      "draw": 0,
+      "group_medians": [
+        46.0,
+        38.0
+      ],
+      "selection": "matched room/draw closest to the two group medians; distinct nontrivial boards; seed 0",
+      "examples": [
+        {
+          "source": "results/paired/validation-0.csv",
+          "source_row": {
+            "seed": "0",
+            "layout": "f9245bdba43deb57",
+            "rep": "0",
+            "noise_seed": "10648200381",
+            "condition": "random",
+            "board": "#######\n#  .$@#\n#    $#\n#  ## #\n#     #\n# # #.#\n#######",
+            "puzzle_key": "#######\n#  .$@#\n#    $#\n#  ## #\n#     #\n# # #.#\n#######",
+            "shortest_moves": "5",
+            "train_astar": "11",
+            "mirror_astar": "11",
+            "alternate_astar": "14",
+            "bfs": "47",
+            "fifo_astar": "15",
+            "train_astar_status": "solved",
+            "mirror_astar_status": "solved",
+            "alternate_astar_status": "solved",
+            "bfs_status": "solved",
+            "fifo_astar_status": "solved"
+          },
+          "board": "#######\n#  .$@#\n#    $#\n#  ## #\n#     #\n# # #.#\n#######",
+          "bfs": 47,
+          "shortest_moves": 5,
+          "solution": "LRDDD"
+        },
+        {
+          "source": "results/paired/validation-0.csv",
+          "source_row": {
+            "seed": "0",
+            "layout": "f9245bdba43deb57",
+            "rep": "0",
+            "noise_seed": "10648200381",
+            "condition": "single_100",
+            "board": "#######\n#  .  #\n#     #\n# $## #\n#     #\n# #@#*#\n#######",
+            "puzzle_key": "#######\n#  .  #\n#     #\n# ##$ #\n#     #\n#*#@# #\n#######",
+            "shortest_moves": "7",
+            "train_astar": "14",
+            "mirror_astar": "16",
+            "alternate_astar": "18",
+            "bfs": "42",
+            "fifo_astar": "25",
+            "train_astar_status": "solved",
+            "mirror_astar_status": "solved",
+            "alternate_astar_status": "solved",
+            "bfs_status": "solved",
+            "fifo_astar_status": "solved"
+          },
+          "board": "#######\n#  .  #\n#     #\n# $## #\n#     #\n# #@#*#\n#######",
+          "bfs": 42,
+          "shortest_moves": 7,
+          "solution": "ULUULUR"
+        }
+      ],
+      "title": "Random moves versus a trained generator",
+      "labels": [
+        "Random legal reverse moves",
+        "Trained generator A"
+      ],
+      "context": "Original A* experiment | A: CNN + PPO, 100 updates | same starting room and sampling draws"
+    },
+    {
+      "room": "f341ba6f4bc86005",
+      "draw": 9,
+      "group_medians": [
+        76,
+        64
+      ],
+      "selection": "matched room/draw closest to the two group medians; distinct nontrivial boards; seed 0",
+      "examples": [
+        {
+          "source": "results/ablation/eval-0.csv",
+          "source_row": {
+            "seed": "0",
+            "condition": "0.01",
+            "arch": "cnn",
+            "entropy_coef": "0.01",
+            "update": "100",
+            "room": "f341ba6f4bc86005",
+            "draw": "9",
+            "key": "#######\n#   # #\n##    #\n#  #..#\n## $ $#\n#@    #\n#######",
+            "already_solved": "0",
+            "bfs": "83",
+            "status": "solved"
+          },
+          "board": "#######\n#   # #\n##    #\n#  #..#\n## $ $#\n#@    #\n#######",
+          "bfs": 83,
+          "shortest_moves": 9,
+          "solution": "RURDRUDRU"
+        },
+        {
+          "source": "results/ablation/eval-0.csv",
+          "source_row": {
+            "seed": "0",
+            "condition": "0.1",
+            "arch": "cnn",
+            "entropy_coef": "0.1",
+            "update": "100",
+            "room": "f341ba6f4bc86005",
+            "draw": "9",
+            "key": "#######\n#   # #\n##    #\n#@ #..#\n##  $$#\n#     #\n#######",
+            "already_solved": "0",
+            "bfs": "58",
+            "status": "solved"
+          },
+          "board": "#######\n#   # #\n##    #\n#@ #..#\n##  $$#\n#     #\n#######",
+          "bfs": 58,
+          "shortest_moves": 9,
+          "solution": "RDRDRUDRU"
+        }
+      ],
+      "title": "Changing the entropy bonus",
+      "labels": [
+        "Entropy bonus 0.01",
+        "Entropy bonus 0.1"
+      ],
+      "context": "Both: CNN + PPO, mirror reward, 100 updates | same starting room and sampling draws"
+    }
+  ],
+  "note": "Illustrative matched examples, not evidence that one method wins. No retraining or new experiment scores.",
+  "symbols": "Blue circle: player. Orange square: box. Green dot: goal; a dot on a box means it is on a goal."
+}

@@ -97,7 +97,13 @@ def draw_flow(data, output):
         if letter == 'A':
             text(x+32, 728, 'Used for reward', 21, color)
             text(x+360, 728, 'Shown only for comparison', 20)
-            text(x+24, 785, f'Reward = {original}  →  PPO updates CNN A', 25, color)
+            label = f'Reward = {original}'
+            text(x+24, 785, label, 25, color)
+            # Draw the arrow: the default font does not contain its Unicode glyph.
+            end = x + 24 + draw.textlength(label, font=ImageFont.load_default(size=25))
+            draw.line((end+14, 801, end+46, 801), fill=color, width=3)
+            draw.polygon([(end+46, 801), (end+36, 795), (end+36, 807)], fill=color)
+            text(end+58, 785, 'PPO updates CNN A', 25, color)
         else:
             text(x+32, 728, 'Both counts feed into the reward', 21, color)
             reward = (original + reflected) / 2
@@ -119,6 +125,9 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--update', type=int, default=100)
+    parser.add_argument('--saved-example', action='store_true', help='redraw the existing JSON without resampling')
     args = parser.parse_args()
     torch.set_num_threads(1)
-    draw_flow(example(args.root, args.seed, args.update), args.output)
+    data = (json.loads(args.output.with_suffix('.json').read_text()) if args.saved_example
+            else example(args.root, args.seed, args.update))
+    draw_flow(data, args.output)
