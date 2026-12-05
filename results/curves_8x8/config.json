@@ -1,0 +1,28 @@
+{
+  "root": "/Users/nzhong/Documents/ChatGPT/dl-final-project-next/results/larger_paired",
+  "updates": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "replicates": 16,
+  "split": "valid",
+  "size": 8,
+  "boxes": 3,
+  "walls": 6,
+  "steps": 60,
+  "cap": 10000
+}

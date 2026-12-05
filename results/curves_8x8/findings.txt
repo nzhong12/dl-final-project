@@ -1,0 +1,28 @@
+Learning curve findings
+
+We evaluated 11 saved checkpoints for A and B, with three training seeds and both board settings. That is 132 checkpoint evaluations and 67,584 generated validation samples. No new training was needed.
+
+1. On 7x7 boards, B's late training improvement did not carry over to validation.
+From update 80 to 100, its mean training reward rose from 53.2 to 58.9. Its validation reward fell from 48.0 to 30.0. Different order A* fell from 48.0 to 30.0, FIFO A* from 64.5 to 40.7, and BFS from 172.1 to 109.1. Every search finished on these boards.
+This looks more like poor generalization to new layouts than a trick that only fools the training solver. The reward rule itself also gives lower scores on validation. It is a descriptive pattern, not proof of its cause.
+
+2. On 8x8 boards, B's training reward fell too.
+From update 50 to 100, its mean training reward fell from 247.8 to 84.9 and validation reward fell from 126.7 to 52.8. Different order A* also fell from 126.6 to 52.5. That is not the clean pattern of rising reward and falling transfer. It suggests later training can lose useful behavior. We should check repetition, solution lengths and already solved puzzles before blaming one cause.
+
+3. A did learn something that carried over on the smaller boards.
+From update 1 to 100, A's mean training reward rose from 18.2 to 68.2. Different order A* rose from 30.2 to 49.3 and BFS from 106.5 to 187.5 on validation. These are averages, and update 1 is already trained. Still, this shows why we shouldn't describe all reward improvement as hacking. Some improvement carried over to the other solvers.
+
+4. The validation reward and different order A* curves track each other closely.
+That fits the small orientation effect we found earlier. Changing move order is a mild test here. FIFO and BFS add useful checks, but still measure solver search effort rather than human difficulty.
+
+In learning-details, thin lines are individual seeds and bold lines average the three seed means, not confidence intervals. The main learning-curves figure overlays reward and EVAL after dividing each seed-averaged curve by its own update 1 value. Its vertical gaps are not differences in raw search counts. Training reward uses the previous ten updates, except update 1. EVAL means exclude unfinished searches, which are shown in a separate panel. Because completion counts differ, larger board means can differ slightly from the earlier pooled tables. Update 1 is already trained. The selected checkpoint comparisons above illustrate the curves and are not significance tests.
+
+All 9,216 overlapping samples exactly matched the scores from our previous evaluations. The full raw scores and summaries are saved alongside each figure. These remain validation results, not untouched final test results.
+
+Reflection
+
+We expected mirror averaging to make the generator less dependent on the training solver. So far, it hasn't reliably done that. The useful part of the curves is that they separate a few different problems. On the smaller boards, B can improve on training layouts while getting worse on new layouts. On the larger boards, its training reward falls too. Those aren't the same failure, and we shouldn't call both reward hacking.
+
+The mirror score is also very close to the original score in this setup. That means we may be averaging two scores that mostly say the same thing. The negative result still tells us something: making a reward symmetric doesn't automatically improve the generator's behavior on new layouts or other solvers.
+
+For now, I would focus on explaining what changes during training. We already saved the solution lengths, repeated puzzle counts and already solved rates at each checkpoint. Comparing those with the score drops is the next useful step. A few actual puzzle examples would help make the explanation concrete. After that, add two more training seeds and choose a checkpoint rule using validation before running the final test. We shouldn't just pick whichever checkpoint makes B look best.

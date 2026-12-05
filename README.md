@@ -90,3 +90,25 @@ python plot_transfer.py results/reproduction figures/reward-flow.png
 ```
 
 The diagram also saves figures/reward-flow.json with the exact boards, scores and example selection rule. It uses the first distinct pair needing at least two solution moves with an orientation difference. It is an illustration of the method, not a representative sample of all results.
+
+
+Learning curves
+
+Install Matplotlib for the plots with `python -m pip install matplotlib`.
+
+learning_curves.py loads updates 1, 10, 20, through 100 from the saved models. Each checkpoint makes 16 puzzles from each of the same 32 validation layouts. We reuse the random draws across checkpoints and rewards, but the models can still make different puzzles. This checks how learning changes the outputs without changing the evaluation setup.
+
+The plots keep training reward and validation reward separate. Training reward is averaged over the previous ten updates, or just update 1 for the first point. Validation reward uses each method's actual rule, including zero when required scoring does not finish. Each EVAL panel shows completed search counts only. The last panel shows the fraction of puzzles with at least one unfinished EVAL search. The detailed raw score plots show the three seeds as thin lines and their mean as a bold line. They are not confidence intervals.
+
+```sh
+python learning_curves.py results/paired --out results/curves_7x7
+python learning_curves.py results/larger_paired --out results/curves_8x8
+python plot_learning_curves.py results/curves_7x7
+python plot_learning_curves.py results/curves_8x8
+```
+
+Use a fresh output folder when repeating an evaluation. Each folder contains raw scores, a summary, and PNG and PDF plots. These use validation layouts, not the final test set. Update 1 already includes one PPO update, so it is not an untrained baseline.
+
+The main learning-curves plot now puts reward and each EVAL on the same axes. A is the top row and B is the bottom row. Blue is training reward and dashed orange is EVAL. Each curve divides its three seed mean by its own update 1 mean, so 2 means twice its starting score. Compare the trends, not absolute counts or the size of the gap between lines. Update 1 is a noisy, already trained reference point.
+
+validation-transfer shows the reward rule and each EVAL on the same validation puzzles, using the same relative scaling. This separates changes across layouts from changes across solvers. learning-details keeps the original raw scores, individual seed lines and search limit panel. Every figure is saved as PNG and PDF. No training or scores changed for this plotting update.
