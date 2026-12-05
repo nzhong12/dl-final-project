@@ -1,0 +1,41 @@
+Greedy experiment: three-seed follow-up
+
+We repeated the full A/B generator experiment with two more training seeds.
+The layouts, architecture, training settings and final checkpoint rule stayed the same.
+These are validation results. All training seeds are included; final test layouts remain untouched.
+
+Final checkpoint, equal episodes (mean across seeds):
+Metric | A | B | B higher in how many seeds?
+greedy_pair_mean | 24.399 | 20.964 | 1/3
+greedy_other | 23.152 | 20.023 | 1/3
+astar | 52.553 | 44.613 | 1/3
+bfs | 176.174 | 157.398 | 1/3
+shortest_moves | 6.883 | 6.960 | —
+unique | 281.667 | 265.333 | —
+trivial_fraction | 0.088 | 0.061 | —
+greedy_bonus | 1.123 | -0.042 | —
+
+Each seed at update 100:
+Seed | A/B greedy pair mean | A/B A* | A/B BFS
+0 | 29.41/20.49 | 64.00/45.02 | 202.09/165.16
+1 | 24.21/20.18 | 53.93/40.38 | 180.87/149.91
+2 | 19.57/22.22 | 39.73/48.45 | 145.56/157.13
+
+Matched reward calls: A100 versus B50 (means across seeds):
+greedy_pair_mean: A 24.40, B 18.69
+astar: A 52.55, B 42.00
+bfs: A 176.17, B 147.19
+
+Completion at the final checkpoint:
+Seed 0 single: greedy pairs 512/512, A* 512/512, BFS 512/512.
+Seed 0 mirror: greedy pairs 512/512, A* 512/512, BFS 512/512.
+Seed 1 single: greedy pairs 512/512, A* 512/512, BFS 512/512.
+Seed 1 mirror: greedy pairs 512/512, A* 512/512, BFS 512/512.
+Seed 2 single: greedy pairs 512/512, A* 512/512, BFS 512/512.
+Seed 2 mirror: greedy pairs 512/512, A* 512/512, BFS 512/512.
+
+Three seeds give a more useful stability check, but are not a proof or a significance test.
+Different seeds share wall layouts; the faint curves are run variation, not confidence intervals.
+Higher search effort is solver-specific. Length, trivial outputs and diversity still matter.
+Equal episodes: 3200 per condition per seed; A uses 3200 reward calls and B uses 6400.
+Matched calls: A100/B50 both use 3200 calls, but have different training-update counts.

@@ -252,3 +252,47 @@ python plot_greedy.py results/greedy_repeat --out figures/greedy_repeat
 For a standalone training run, add `--grader greedy` to `train.py`. Use the greedy
 experiment evaluator rather than the older A*-specific evaluation scripts, which
 now reject a greedy training config instead of silently labeling its reward A*.
+
+### Greedy follow-up: three training seeds
+
+We repeated the same full-generator experiment with seeds 1 and 2. The layout
+seed, architecture, training budget, reward rules and final update remained
+fixed. This gives six models and 19,200 training episodes across seeds 0, 1 and 2.
+
+| Final validation metric, mean across seeds | A | B |
+| --- | ---: | ---: |
+| Greedy effort averaged across both orientations | 24.40 | 20.96 |
+| Different-order greedy | 23.15 | 20.02 |
+| Original A* | 52.55 | 44.61 |
+| BFS | 176.17 | 157.40 |
+| Shortest solution, moves | 6.88 | 6.96 |
+| Unique puzzles per 512 samples | 281.67 | 265.33 |
+| Already solved | 8.8% | 6.1% |
+
+B scores higher on the four effort metrics in one of three seeds; A scores
+higher in the other two. At matched reward calls (A100 versus B50), mean BFS
+effort is 176.17 versus 147.19. All final greedy pairs, A* searches and BFS
+searches complete. The results do not show a consistent transfer advantage for
+mirror averaging, though B produces fewer trivial outputs. Similar mean solution
+lengths are useful context, but are not the same as a length-matched analysis.
+
+This strengthens the original pilot without turning it into proof. Three seeds
+share the same wall-layout splits. The curves show run-to-run variation, not
+confidence intervals. We have not evaluated the reserved test layouts.
+
+![Greedy experiment across three seeds](figures/greedy_three_seeds/learning_curves.png)
+
+[Combined findings](figures/greedy_three_seeds/findings.txt),
+[per-seed final scores](figures/greedy_three_seeds/final_scores.csv),
+[seed 1 results](results/greedy_7x7_seed1), and
+[seed 2 results](results/greedy_7x7_seed2) are saved with the original seed 0 run.
+
+```sh
+python run_greedy.py --out results/greedy_seed1_repeat --seed 1
+python run_greedy.py --out results/greedy_seed2_repeat --seed 2
+python summarize_greedy_seeds.py results/greedy_7x7 results/greedy_7x7_seed1 results/greedy_7x7_seed2 --out figures/greedy_three_seeds
+```
+
+The experimental material is ready to use in the presentation. Final slides,
+the PDF report/reflection, and a frozen final evaluation on untouched layouts
+remain to be finished before treating the whole project as submission-ready.
