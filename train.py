@@ -16,13 +16,22 @@ from reward import grade
 
 
 class Generator(nn.Module):
-    def __init__(self, size):
+    def __init__(self, size, arch="cnn"):
         super().__init__()
-        self.encoder = nn.Sequential(
-            nn.Conv2d(4, 16, 3, padding=1), nn.ReLU(),
-            nn.Conv2d(16, 16, 3, padding=1), nn.ReLU(),
-            nn.Flatten(), nn.Linear(16 * size * size, 64), nn.ReLU(),
-        )
+        if arch == "cnn":
+            self.encoder = nn.Sequential(
+                nn.Conv2d(4, 16, 3, padding=1), nn.ReLU(),
+                nn.Conv2d(16, 16, 3, padding=1), nn.ReLU(),
+                nn.Flatten(), nn.Linear(16 * size * size, 64), nn.ReLU(),
+            )
+        elif arch == "mlp":
+            # no convolutions, about as many weights as the cnn on 7x7 boards
+            self.encoder = nn.Sequential(
+                nn.Flatten(), nn.Linear(4 * size * size, 200), nn.ReLU(),
+                nn.Linear(200, 64), nn.ReLU(),
+            )
+        else:
+            raise ValueError("arch must be cnn or mlp")
         self.policy = nn.Linear(64, len(REVERSE_ACTIONS))
         self.value = nn.Linear(64, 1)
 
@@ -107,6 +116,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--minibatch", type=int, default=256)
     parser.add_argument("--entropy-coef", type=float, default=0.01, help="weight on the policy entropy bonus")
+    parser.add_argument("--arch", choices=["cnn", "mlp"], default="cnn", help="encoder before the policy and value heads")
     parser.add_argument("--seed", type=int, default=0, help="policy and rollout seed")
     parser.add_argument("--layout-seed", type=int, default=7, help="matches pilot.py --seed")
     parser.add_argument("--layouts", type=int, default=8, help="layouts per split, as in pilot.py")
@@ -130,7 +140,7 @@ def main():
     rng = random.Random(args.seed)
     pools = make_pools(args.layout_seed, args.layouts, args.size, args.boxes, args.walls)
     train_boards = [parse_board(item["board"]) for item in pools["train"]]
-    model = Generator(args.size).to(args.device)
+    model = Generator(args.size, args.arch).to(args.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)
     args.out.mkdir(parents=True)
     config = {**vars(args), "out": str(args.out)}
@@ -140,12 +150,15 @@ def main():
         for step in range(1, args.updates + 1):
             starts = rng.choices(train_boards, k=args.episodes)
             batch, grades = collect(model, starts, args.steps, args.setting, args.max_expansions)
+            entropy = None
             if batch is not None:
+                with torch.no_grad():  # how random the policy was on the moves it just made
+                    entropy = model(batch.states, batch.masks)[0].entropy().mean().item()
                 update(model, optimizer, batch, args.epochs, args.minibatch, args.entropy_coef)
             searches = [s for g in grades for s in g.searches]
             metrics = {"update": step, "puzzles": len(grades),
                        "moves": len(batch.actions) if batch is not None else 0,
-                       "mean_reward": sum(g.reward for g in grades) / len(grades),
+                       "mean_reward": sum(g.reward for g in grades) / len(grades), "entropy": entropy,
                        "usable_puzzles": sum(g.usable for g in grades),
                        "solver_calls": len(searches), "expanded": sum(s.expanded for s in searches),
                        "solver_seconds": sum(s.seconds for s in searches)}

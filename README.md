@@ -119,12 +119,20 @@ investigate_drops.py checks solution length, unique puzzle counts and already so
 
 Run `python investigate_drops.py --out results/drop_repeat` in a new output folder. The current plots, per seed numbers and short reflection are in results/drop_analysis. This is the separate part 2 follow-up to the learning curves.
 
-### Does more exploration preserve puzzle diversity?
+### Ablations: entropy bonus and encoder
 
-We trained nine 7×7 mirror-reward generators with three PPO entropy coefficients and three matched seeds. At update 100, increasing the coefficient from 0.01 to 0.03 changed the number of distinct puzzles per 512 draws by −44, −10 and +105 across the three seeds. The mean rose from 202 to 219, but only one seed improved.
+We changed one knob at a time on the 7×7 mirror generator and kept everything else the same, including the seeds, the 32 new evaluation rooms and the random draws. Each condition has five training seeds. The default is the cnn with an entropy bonus of 0.01. The [results](results/ablation/report/results.md) explain each measure and include the commands to rerun everything.
 
-The [results and reproduction commands](results/entropy-study/report/results.md) include the training settings. To rebuild the table and [per-seed figure](results/entropy-study/report/entropy-by-seed.png) from the checked-in evaluation data, run:
+![Ablation results](results/ablation/report/ablation.png)
+
+- **Training narrows the generator.** After one update the default makes about 316 real puzzles per 512 draws. After 100 updates it makes about 184. A real puzzle is a distinct board that still needs a push.
+- **A bigger entropy bonus keeps more variety.** Real puzzles rise steadily with the bonus: 177, 184, 220, 257 and 330 for 0, 0.01, 0.03, 0.1 and 0.3. Against the default, 0.03, 0.1 and 0.3 all increased variety in five of five seeds. Panel A shows the bonus really does keep the policy more random while it trains.
+- **0.1 looks like the sweet spot.** It is the only setting that gave both more variety and harder puzzles in all five seeds. BFS effort on real puzzles rose from 164 to 207. At 0.3 the policy barely moves from where it started, so variety returns to the untrained level, but the puzzles get easier in four of five seeds.
+- **0 and 0.01 look the same.** Each wins in about half the seeds, so the default bonus is too small to matter.
+- **The cnn matters for difficulty, not variety.** An mlp with about as many weights but no convolutions keeps more variety in five of five seeds, but its puzzles are not harder (two of five seeds). Its policy also stays more random (0.61 vs 0.54), so we read this as the mlp learning less from the reward, not as a better generator.
+
+All 30 runs were trained on one Linux CPU, about 40 seconds each. Runs trained on different machines do not produce the same puzzles, so these numbers replace the earlier three-seed entropy study instead of adding to it. To rebuild the table and figure from the checked-in evaluation data, run:
 
 ```sh
-python summarize_entropy.py results/entropy-study results/entropy-study/report
+python summarize_ablation.py results/ablation results/ablation/report
 ```

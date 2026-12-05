@@ -1,0 +1,19 @@
+{
+  "setting": "mirror",
+  "out": "/home/user/dl-final-project/results/ablation/mlp-seed4",
+  "updates": 100,
+  "episodes": 32,
+  "steps": 60,
+  "epochs": 4,
+  "minibatch": 256,
+  "entropy_coef": 0.01,
+  "arch": "mlp",
+  "seed": 4,
+  "layout_seed": 7,
+  "layouts": 32,
+  "size": 7,
+  "boxes": 2,
+  "walls": 4,
+  "max_expansions": 10000,
+  "device": "cpu"
+}
