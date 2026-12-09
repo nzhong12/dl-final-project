@@ -1,0 +1,24 @@
+{
+  "out": "results/mirror_stress_long",
+  "layouts": 128,
+  "replicates": 32,
+  "layout_seed": 20261206,
+  "size": 7,
+  "boxes": 2,
+  "walls": 4,
+  "steps": 100,
+  "max_expansions": 10000,
+  "updates": 1000,
+  "batch_size": 128,
+  "epochs": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "corpus": "results/mirror_stress_broad",
+  "torch_version": "2.15.0+cpu",
+  "kind": "orientation-only controlled positive control; validation results"
+}

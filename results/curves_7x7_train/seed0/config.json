@@ -1,0 +1,26 @@
+{
+  "root": "/home/user/dl-final-project/results/paired",
+  "updates": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "seeds": [
+    0
+  ],
+  "replicates": 16,
+  "split": "train",
+  "size": 7,
+  "boxes": 2,
+  "walls": 4,
+  "steps": 60,
+  "cap": 10000
+}

@@ -121,6 +121,8 @@ def main():
     parser.add_argument("--seed", type=int, default=0, help="policy and rollout seed")
     parser.add_argument("--layout-seed", type=int, default=7, help="matches pilot.py --seed")
     parser.add_argument("--layouts", type=int, default=8, help="layouts per split, as in pilot.py")
+    parser.add_argument("--train-layouts", type=int, default=None,
+                        help="train on only the first N training layouts (N <= --layouts)")
     parser.add_argument("--size", type=int, default=7)
     parser.add_argument("--boxes", type=int, default=2)
     parser.add_argument("--walls", type=int, default=4)
@@ -130,6 +132,8 @@ def main():
     if min(args.updates, args.episodes, args.steps, args.epochs, args.minibatch,
            args.layouts, args.max_expansions) < 1:
         parser.error("training counts and expansion budget must be positive")
+    if args.train_layouts is not None and not 1 <= args.train_layouts <= args.layouts:
+        parser.error("--train-layouts must be between 1 and --layouts")
     if not math.isfinite(args.entropy_coef) or args.entropy_coef < 0:
         parser.error("--entropy-coef must be finite and nonnegative")
     if args.out.exists():
@@ -140,6 +144,9 @@ def main():
         torch.set_num_threads(1)
     rng = random.Random(args.seed)
     pools = make_pools(args.layout_seed, args.layouts, args.size, args.boxes, args.walls)
+    if args.train_layouts:
+        # keep the validation and test rooms fixed while varying how many training rooms are used
+        pools["train"] = pools["train"][:args.train_layouts]
     train_boards = [parse_board(item["board"]) for item in pools["train"]]
     model = Generator(args.size, args.arch).to(args.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)

@@ -1,0 +1,44 @@
+{
+  "8": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_rooms_bfs": 174.8,
+    "new_rooms_bfs": 166.3,
+    "new_rooms_bfs_sd": 44.9,
+    "random_new_rooms_bfs": 94.7
+  },
+  "32": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_rooms_bfs": 205.5,
+    "new_rooms_bfs": 152.2,
+    "new_rooms_bfs_sd": 44.8,
+    "random_new_rooms_bfs": 94.7
+  },
+  "128": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_rooms_bfs": 197.3,
+    "new_rooms_bfs": 173.4,
+    "new_rooms_bfs_sd": 20.5,
+    "random_new_rooms_bfs": 94.7
+  }
+}
