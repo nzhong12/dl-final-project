@@ -1,0 +1,131 @@
+[
+  {
+    "seed": 1,
+    "train_rooms": 8,
+    "train_split": {
+      "count": 128,
+      "unique": 49,
+      "already_solved": 0.171875,
+      "train_astar": 38.484375,
+      "train_astar_completed": 128,
+      "alternate_astar": 38.7265625,
+      "alternate_astar_completed": 128,
+      "fifo_astar": 57.296875,
+      "fifo_astar_completed": 128,
+      "bfs": 208.4375,
+      "bfs_completed": 128
+    },
+    "valid_split": {
+      "count": 512,
+      "unique": 257,
+      "already_solved": 0.171875,
+      "train_astar": 38.060546875,
+      "train_astar_completed": 512,
+      "alternate_astar": 37.609375,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 51.279296875,
+      "fifo_astar_completed": 512,
+      "bfs": 147.642578125,
+      "bfs_completed": 512
+    },
+    "random_valid": {
+      "count": 512,
+      "unique": 427,
+      "already_solved": 0.212890625,
+      "train_astar": 28.791015625,
+      "train_astar_completed": 512,
+      "alternate_astar": 28.658203125,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 39.02734375,
+      "fifo_astar_completed": 512,
+      "bfs": 99.185546875,
+      "bfs_completed": 512
+    }
+  },
+  {
+    "seed": 1,
+    "train_rooms": 32,
+    "train_split": {
+      "count": 512,
+      "unique": 229,
+      "already_solved": 0.109375,
+      "train_astar": 34.158203125,
+      "train_astar_completed": 512,
+      "alternate_astar": 34.501953125,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 49.5234375,
+      "fifo_astar_completed": 512,
+      "bfs": 146.482421875,
+      "bfs_completed": 512
+    },
+    "valid_split": {
+      "count": 512,
+      "unique": 234,
+      "already_solved": 0.189453125,
+      "train_astar": 27.541015625,
+      "train_astar_completed": 512,
+      "alternate_astar": 27.0234375,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 36.5078125,
+      "fifo_astar_completed": 512,
+      "bfs": 101.60546875,
+      "bfs_completed": 512
+    },
+    "random_valid": {
+      "count": 512,
+      "unique": 427,
+      "already_solved": 0.212890625,
+      "train_astar": 28.791015625,
+      "train_astar_completed": 512,
+      "alternate_astar": 28.658203125,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 39.02734375,
+      "fifo_astar_completed": 512,
+      "bfs": 99.185546875,
+      "bfs_completed": 512
+    }
+  },
+  {
+    "seed": 1,
+    "train_rooms": 128,
+    "train_split": {
+      "count": 512,
+      "unique": 211,
+      "already_solved": 0.109375,
+      "train_astar": 38.474609375,
+      "train_astar_completed": 512,
+      "alternate_astar": 38.537109375,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 54.662109375,
+      "fifo_astar_completed": 512,
+      "bfs": 167.712890625,
+      "bfs_completed": 512
+    },
+    "valid_split": {
+      "count": 512,
+      "unique": 221,
+      "already_solved": 0.103515625,
+      "train_astar": 37.330078125,
+      "train_astar_completed": 512,
+      "alternate_astar": 36.8515625,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 51.12109375,
+      "fifo_astar_completed": 512,
+      "bfs": 150.06640625,
+      "bfs_completed": 512
+    },
+    "random_valid": {
+      "count": 512,
+      "unique": 427,
+      "already_solved": 0.212890625,
+      "train_astar": 28.791015625,
+      "train_astar_completed": 512,
+      "alternate_astar": 28.658203125,
+      "alternate_astar_completed": 512,
+      "fifo_astar": 39.02734375,
+      "fifo_astar_completed": 512,
+      "bfs": 99.185546875,
+      "bfs_completed": 512
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "setting": "single",
+  "grader": "astar",
+  "out": "results/data_scaling/rooms128-seed5",
+  "updates": 100,
+  "episodes": 32,
+  "steps": 60,
+  "epochs": 4,
+  "minibatch": 256,
+  "entropy_coef": 0.01,
+  "arch": "cnn",
+  "seed": 5,
+  "layout_seed": 7,
+  "layouts": 128,
+  "train_layouts": 128,
+  "size": 7,
+  "boxes": 2,
+  "walls": 4,
+  "max_expansions": 10000,
+  "device": "cpu"
+}

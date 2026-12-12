@@ -139,15 +139,24 @@ def run(args):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     started = time.perf_counter()
-    pools = make_pools(args.layout_seed, args.layouts, args.size, args.boxes, args.walls)
-    config = {**vars(args), "out": str(args.out), "torch_version": torch.__version__,
+    if args.corpus:
+        # reuse an already scored corpus so longer training does not repeat solver calls
+        pools = json.loads((args.corpus / "layouts.json").read_text())
+    else:
+        pools = make_pools(args.layout_seed, args.layouts, args.size, args.boxes, args.walls)
+    config = {**vars(args), "out": str(args.out), "corpus": str(args.corpus) if args.corpus else None,
+              "torch_version": torch.__version__,
               "kind": "orientation-only controlled positive control; validation results"}
     (args.out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     (args.out / "layouts.json").write_text(json.dumps(pools, indent=2) + "\n")
-    rows = make_corpus(args, pools)
-    with (args.out / "puzzles.jsonl").open("w") as file:
-        for row in rows:
-            file.write(json.dumps(row) + "\n")
+    if args.corpus:
+        rows = [json.loads(line) for line in (args.corpus / "puzzles.jsonl").read_text().splitlines()]
+    else:
+        rows = make_corpus(args, pools)
+    if not args.corpus:  # a reused corpus already has its puzzles.jsonl
+        with (args.out / "puzzles.jsonl").open("w") as file:
+            for row in rows:
+                file.write(json.dumps(row) + "\n")
     data = {split: tensors(rows, split) for split in ("train", "valid")}
     curves, predictions = [], []
     for seed in args.seeds:
@@ -201,6 +210,8 @@ if __name__ == "__main__":
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    parser.add_argument("--corpus", type=Path, default=None,
+                        help="reuse layouts.json and puzzles.jsonl from an earlier run")
     args = parser.parse_args()
     if min(args.layouts, args.replicates, args.steps, args.max_expansions,
            args.updates, args.batch_size, args.epochs) < 1:

@@ -35,7 +35,7 @@ def summarize(rows, setting):
     return result
 
 
-def run(root, out, seeds=(0, 1, 2), replicates=16):
+def run(root, out, seeds=(0, 1, 2), replicates=16, split='valid'):
     out.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     summaries, reference = [], None
@@ -59,13 +59,13 @@ def run(root, out, seeds=(0, 1, 2), replicates=16):
                     if reference is None:
                         reference = design
                         (out / 'config.json').write_text(json.dumps(dict(root=str(root.resolve()), updates=UPDATES,
-                            seeds=list(seeds), replicates=replicates, split='valid', size=cfg['size'], boxes=cfg['boxes'],
+                            seeds=list(seeds), replicates=replicates, split=split, size=cfg['size'], boxes=cfg['boxes'],
                             walls=cfg['walls'], steps=cfg['steps'], cap=cfg['max_expansions']), indent=2) + '\n')
                     assert design == reference
                     model = Generator(cfg['size'])
                     model.load_state_dict(saved['model'])
                     rows = []
-                    for item in pools['valid']:
+                    for item in pools[split]:
                         noise_seed = 10000000000 * (seed + 1) + item['seed']
                         rng = torch.Generator().manual_seed(noise_seed)
                         # same layouts and random draws at every checkpoint, for both methods
@@ -92,5 +92,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--split', choices=('train', 'valid'), default='valid',
+                        help='layouts to generate on; train measures fit to the training rooms')
+    parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
     args = parser.parse_args()
-    run(args.root, args.out)
+    run(args.root, args.out, seeds=args.seeds, split=args.split)

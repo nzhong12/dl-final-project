@@ -352,3 +352,53 @@ for root in results/paired results/larger_paired; do
   python summarize_transfer.py "$root" --split test
 done
 ```
+
+### Presentation follow-ups: is it overfitting the grader or the rooms?
+
+Three extra experiments for the final presentation. None of them change earlier results.
+
+**1. Training rooms versus new rooms.** We re-scored the saved A* runs (results/paired, three
+seeds, updates 1 to 100) on their own 32 training rooms, using the same fixed draws as the
+validation curves. On the training rooms, an independent solver (BFS) rises almost exactly as
+much as the training reward (2.8× versus 2.9× from update 1 to 100). On new rooms BFS rises 1.8×.
+So the gap is not the generator fooling its grader; it is the generator fitting its 32 training
+rooms, which is ordinary overfitting to the training data. Results: results/curves_7x7_train.
+
+```sh
+python learning_curves.py results/paired --out results/curves_7x7_train/seed0 --split train --seeds 0
+```
+
+**2. More training rooms.** Generator A trained on the first 8, 32 or 128 rooms of one shared
+pool, six seeds each, scored on the same 32 new rooms (16 draws each).
+
+| Training rooms | BFS, training rooms | BFS, new rooms (mean ± sd over seeds) |
+| ---: | ---: | ---: |
+| 8 | 174.8 | 166.3 ± 44.9 |
+| 32 | 205.5 | 152.2 ± 44.8 |
+| 128 | 197.3 | 173.4 ± 20.5 |
+
+Random generation scores 94.7 on the same rooms. Every setting beats random. 128 rooms gives the
+highest and most consistent new-room score and the smallest train-to-new gap, but the mean
+difference from 32 rooms (+21.2, 4 of 6 seeds, bootstrap 95% interval −15.8 to +55.1) is within
+seed noise. Results: results/data_scaling.
+
+```sh
+python data_scaling.py --out results/data_scaling --seeds 0 1 2 3 4 5
+```
+
+**3. A longer controlled shortcut.** The orientation-only stress test from above, trained for
+1,000 updates instead of 150 with five seeds, reusing the scored broad corpus (`--corpus`).
+A's exploitation of the left-preferring solver keeps rising on its training puzzles (4.0% gain,
+of about 5.9% available) but levels off on new puzzles (2.2% of 6.1%). Scored by the original
+solver, the same choices gain only 0.15%. B's averaged reward gives exactly zero, as expected by
+construction. All five seeds agree (new-puzzle gains 1.9% to 2.5%). Results: results/mirror_stress_long.
+
+```sh
+python mirror_stress.py --out results/mirror_stress_long --corpus results/mirror_stress_broad \
+  --layouts 128 --replicates 32 --layout-seed 20261206 --updates 1000 --seeds 0 1 2 3 4
+python plot_presentation.py
+```
+
+Together: with the real solvers there is little to exploit, and the generator overfits its rooms
+rather than its grader. When we build a grader with an exploitable quirk, PPO finds it, keeps
+pushing it with more training, and the gain does not transfer to the original solver.

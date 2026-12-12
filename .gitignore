@@ -9,3 +9,7 @@ results/*
 !results/greedy_7x7_seed1/
 !results/greedy_7x7_seed2/
 checkpoints/
+!results/mirror_stress_long/
+!results/curves_7x7_train/
+!results/data_scaling/
+results/data_scaling/*/generator_00*.pt
