@@ -13,3 +13,4 @@ checkpoints/
 !results/curves_7x7_train/
 !results/data_scaling/
 results/data_scaling/*/generator_00*.pt
+!results/report_generalization/

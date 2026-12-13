@@ -402,3 +402,18 @@ python plot_presentation.py
 Together: with the real solvers there is little to exploit, and the generator overfits its rooms
 rather than its grader. When we build a grader with an exploitable quirk, PPO finds it, keeps
 pushing it with more training, and the gain does not transfer to the original solver.
+
+### Report follow-up: a fresh room check
+
+We evaluated the saved room scaling models on 32 new rooms with six seeds.
+The 128 room models averaged 153.2 BFS expansions versus 93.7 for random, with a
+positive difference in all six seeds. But 8 rooms also worked well, and 32 rooms
+fell to 102.9. So more rooms are not a guaranteed fix, and the validation ranking
+was not stable on another room set.
+
+The full [report findings](docs/report-findings.md) connect this to the room
+curves, the controlled shortcut and a comparison at matching solution lengths.
+[Raw results and the fixed evaluation plan](results/report_generalization) are
+saved with all 12,288 puzzles. No models were retrained for this check.
+
+![Fresh room comparison across six seeds](results/report_generalization/fresh_rooms.png)
