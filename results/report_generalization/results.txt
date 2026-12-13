@@ -1,0 +1,26 @@
+Fresh room check
+
+Frozen A* generators. Six training seeds, 32 new rooms, 16 puzzles per room.
+All conditions use the same rooms and sampling draws. Higher means more search.
+Intervals resample seeds and rooms together. Six seeds still give limited precision.
+
+Condition | BFS mean | BFS sd across seeds | unique per 512 | already solved
+random | 93.7 | 10.5 | 396.5 | 21.2%
+rooms8 | 156.4 | 32.0 | 257.5 | 16.0%
+rooms32 | 102.9 | 42.8 | 177.5 | 22.4%
+rooms128 | 153.2 | 29.8 | 227.7 | 12.9%
+
+BFS comparisons. Positive favors the first condition.
+rooms8_minus_random: +62.6, 95% interval [+15.2, +123.1], positive in 6/6 seeds.
+Same positive solution length within each room: +13.0, matched pairs by seed [209, 181, 206, 183, 231, 179].
+rooms32_minus_random: +9.1, 95% interval [-33.2, +69.1], positive in 2/6 seeds.
+Same positive solution length within each room: +4.0, matched pairs by seed [140, 199, 139, 170, 152, 167].
+rooms128_minus_random: +59.5, 95% interval [+17.3, +111.9], positive in 6/6 seeds.
+Same positive solution length within each room: +10.6, matched pairs by seed [214, 183, 212, 163, 205, 199].
+rooms128_minus_rooms32: +50.3, 95% interval [-13.3, +114.7], positive in 5/6 seeds.
+Same positive solution length within each room: +10.9, matched pairs by seed [208, 265, 178, 254, 176, 249].
+
+Length matching is a descriptive check on overlapping lengths, not a causal effect.
+It drops solved boards, unfinished searches and lengths without overlap.
+The raw comparison remains the main result. All rows and statuses are saved.
+This checks room generalization, not mirror averaging or human puzzle difficulty.

@@ -1,0 +1,41 @@
+{
+  "layout_seed": 20261212,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rooms": 32,
+  "replicates": 16,
+  "updates": 100,
+  "primary_comparison": "rooms128 minus rooms32, mean BFS effort",
+  "secondary": "each learned model versus random; within room solution length matching",
+  "stopping_rule": "evaluate all six saved seeds once; no retraining or checkpoint selection",
+  "source_commit": "b83133edf1c736cbc058d597d8d873e640764e61",
+  "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "torch": "2.15.0",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "checkpoints": {
+    "results/data_scaling/rooms8-seed0/generator_0100.pt": "f7d49f035b792a657784b61d6ae43abfd52ec51765be9801134ea685b4b8cc80",
+    "results/data_scaling/rooms32-seed0/generator_0100.pt": "c4335dd2597f5692d528cde3ef7b1c5112276572069a00e711634e4a1c33303f",
+    "results/data_scaling/rooms128-seed0/generator_0100.pt": "4b7264a8152fb81cd26ce5fe948f2b9c25ad16a0208d1347cbc34bbb920e9a1e",
+    "results/data_scaling/rooms8-seed1/generator_0100.pt": "a5f7e53429fb1e6b1a5d44d17b92ba006ea26322378fd773e9e85863aef080ce",
+    "results/data_scaling/rooms32-seed1/generator_0100.pt": "9a11ae0489b98c3ec3e5e4b24fed8d2bcff2379dc72a8a359bc697aebc7ca9f7",
+    "results/data_scaling/rooms128-seed1/generator_0100.pt": "96202d48a99ea041d234adcaa6806f12f52d3ee0969373fa1b1e05efe10bbad2",
+    "results/data_scaling/rooms8-seed2/generator_0100.pt": "f9f37999663f958e6f0bfbc700575054b5f4176a8c41746672ccea48c957da03",
+    "results/data_scaling/rooms32-seed2/generator_0100.pt": "ff54a331bb515ae8eb455ced85cf428f94f8bebe12970d4e2e7d4a6125123e9f",
+    "results/data_scaling/rooms128-seed2/generator_0100.pt": "aafc2a0b5257ea8537917f7dfcf948a060240a5f64071b704b8d81618a3f72ad",
+    "results/data_scaling/rooms8-seed3/generator_0100.pt": "6e7a8a39c6b193759b1ea72b166e0761103803f225ac5188d9332318e0feac9e",
+    "results/data_scaling/rooms32-seed3/generator_0100.pt": "9fa94c53b2b4e8d435b80e30dcfc9e1b3f34a40df3b488d52413e22c9a732b4f",
+    "results/data_scaling/rooms128-seed3/generator_0100.pt": "72b7beebd83e4cbcd4ab2a905377334c0af0efcbc4f1bbfc4130511c127b7893",
+    "results/data_scaling/rooms8-seed4/generator_0100.pt": "05ba3e3f31f99256f10c3841d629837dd66b1a812db133c03ecc93fd42945fe7",
+    "results/data_scaling/rooms32-seed4/generator_0100.pt": "79a3fb14efcb4a07ea4cd4a9a6c02ddf6933268b89c7b722d41b0f48f22dcff3",
+    "results/data_scaling/rooms128-seed4/generator_0100.pt": "ee6aeb9167830feac66975e914ab50893b0e108cdcdc056a4ea9bd30fe6864b7",
+    "results/data_scaling/rooms8-seed5/generator_0100.pt": "bd5767963ee083864da90bee62e026f8c668e80764842c9a9fc899d117b38940",
+    "results/data_scaling/rooms32-seed5/generator_0100.pt": "cb7bf5a77139c8db2957a1078d44fb30459c37e6bb4492de38267359b8453ede",
+    "results/data_scaling/rooms128-seed5/generator_0100.pt": "583cbf22fb828205e0183d25c10a33ee1abcb65c2bd4e3c407b1ee0ccf4b02aa"
+  }
+}
